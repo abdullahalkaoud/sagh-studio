@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<!-- «حفظتها» terms and privacy (cards SAG-53, SAG-68). Built by build.js from src/hafiztha-legal/*.md, which is
+     Legal's published text: change the words there, with Legal, never here. Static: no scripts, no cookies, no analytics. -->
+<style>
+@font-face{font-family:"Alexandria";src:url("/fonts/alexandria.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Plex";src:url("/fonts/ibm-plex-sans-arabic-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Plex";src:url("/fonts/ibm-plex-sans-arabic-600.woff2") format("woff2");font-weight:600;font-display:swap}
+:root{--ink:#16130f;--mid:#6f675e;--soft:#f0eee9;--bg:#f9f8f5;--accent:#ff6a3d;--deep:#b8431f}
+@media (prefers-color-scheme:dark){:root{--ink:#f4f1ea;--mid:#a39c92;--soft:#2a2724;--bg:#141311;--deep:#ff8a63}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plex",system-ui,sans-serif;font-size:17px;line-height:1.85}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 0}
+.logo{font-family:"Alexandria";font-weight:800;font-size:22px;display:flex;align-items:center;gap:9px;text-decoration:none;color:inherit}
+.logo i{width:20px;height:26px;border-radius:4px 4px 0 0;background:var(--accent);clip-path:polygon(0 0,100% 0,100% 100%,50% 74%,0 100%);display:inline-block}
+.other{font-size:15px;color:var(--mid);text-decoration:none;background:var(--soft);border-radius:999px;padding:8px 16px;min-height:44px;display:inline-flex;align-items:center}
+.other:hover,.other:focus-visible{color:var(--ink)}
+main{padding:12px 0 56px}
+h1{font-family:"Alexandria";font-weight:800;font-size:clamp(28px,5vw,40px);line-height:1.35;margin:18px 0 6px}
+h2{font-family:"Alexandria";font-weight:700;font-size:21px;line-height:1.5;margin:36px 0 8px}
+p{margin:10px 0}
+ul{margin:10px 0;padding-inline-start:22px}
+li{margin:6px 0}
+a{color:var(--deep);text-underline-offset:3px}
+a:focus-visible,.other:focus-visible,.logo:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+strong{font-weight:600}
+footer{color:var(--mid);font-size:14px;padding:20px 0 40px;border-top:1px solid var(--soft)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="nav">
+    <a class="logo" href="/hafiztha/" aria-label="حفظتها، الصفحة الرئيسية"><i aria-hidden="true"></i>حفظتها</a>
+    <a class="other" href="{{other_href}}">{{other_label}}</a>
+  </header>
+  <main>
+{{=content}}
+  </main>
+  <footer>تطبيق «حفظتها» من مؤسسة صاغ الابتكارية</footer>
+</div>
+</body>
+</html>
