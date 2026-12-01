@@ -283,3 +283,30 @@ console.log("copied styles.css, main.js, consent.js, admin/, fonts/, assets/");
 // Product waitlist pages (cards SAG-48, SAG-49): static, no GTM, no cookies; the form posts to the waitlist Apps Script.
 copy("src/hafiztha", "hafiztha");
 console.log("copied src/hafiztha/ -> dist/hafiztha/");
+
+// «حفظتها» terms and privacy at /hafiztha/terms and /hafiztha/privacy (cards SAG-53, SAG-68): Legal's published
+// text in src/hafiztha-legal/*.md + page.html. The app's sign-in and account screens link to these two paths.
+// Static like the waitlist page: no GTM, no cookies.
+{
+  const legalTemplate = fs.readFileSync(path.join(root, "src/hafiztha-legal/page.html"), "utf8");
+  const pages = {
+    privacy: { description: "وش يجمع تطبيق «حفظتها»، وليش، ووين ينحفظ، ومتى ينحذف، وكيف تتحكم فيه.", other: "terms", other_label: "شروط الاستخدام" },
+    terms: { description: "شروط استخدام تطبيق «حفظتها».", other: "privacy", other_label: "سياسة الخصوصية" },
+  };
+  for (const [name, page] of Object.entries(pages)) {
+    const file = `src/hafiztha-legal/${name}.md`;
+    const body = markdown(fs.readFileSync(path.join(root, file), "utf8"), file).replace(/ class="legal__title"/g, "");
+    const title = (/<h1[^>]*>(.*?)<\/h1>/.exec(body) || [])[1];
+    if (!title) throw new Error(`${file}: the first line must be a "# " title`);
+    if (/[\[\]]/.test(body.replace(/<[^>]+>/g, ""))) throw new Error(`${file}: a [bracket] is left in the text: it is not the final version`);
+    const data = { content: body, title: title.replace(/<[^>]+>/g, ""), description: page.description, other_href: `/hafiztha/${page.other}`, other_label: page.other_label };
+    const html = legalTemplate.replace(/\{\{(=?)(\w+)\}\}/g, (_, raw, key) => {
+      if (data[key] == null || data[key] === "") throw new Error(`src/hafiztha-legal/page.html: no value for "${key}" (${name})`);
+      return raw ? data[key] : escape(data[key]);
+    });
+    const out = path.join(dist, "hafiztha", name, "index.html");
+    fs.mkdirSync(path.dirname(out), { recursive: true });
+    fs.writeFileSync(out, html);
+    console.log(`built ${path.relative(root, out)}`);
+  }
+}
