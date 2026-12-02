@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="{{lang}}" dir="{{dir}}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -20,6 +20,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plex",system-ui
 .logo{font-family:"Alexandria";font-weight:800;font-size:22px;display:flex;align-items:center;gap:9px;text-decoration:none;color:inherit}
 .logo i{width:20px;height:26px;border-radius:4px 4px 0 0;background:var(--accent);clip-path:polygon(0 0,100% 0,100% 100%,50% 74%,0 100%);display:inline-block}
 .other{font-size:15px;color:var(--mid);text-decoration:none;background:var(--soft);border-radius:999px;padding:8px 16px;min-height:44px;display:inline-flex;align-items:center}
+.links{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .other:hover,.other:focus-visible{color:var(--ink)}
 main{padding:12px 0 56px}
 h1{font-family:"Alexandria";font-weight:800;font-size:clamp(28px,5vw,40px);line-height:1.35;margin:18px 0 6px}
@@ -36,13 +37,13 @@ footer{color:var(--mid);font-size:14px;padding:20px 0 40px;border-top:1px solid 
 <body>
 <div class="wrap">
   <header class="nav">
-    <a class="logo" href="/hafiztha/" aria-label="حفظتها، الصفحة الرئيسية"><i aria-hidden="true"></i>حفظتها</a>
-    <a class="other" href="{{other_href}}">{{other_label}}</a>
+    <a class="logo" href="/hafiztha/" aria-label="{{home_aria}}"><i aria-hidden="true"></i>{{app_name}}</a>
+    <span class="links"><a class="other" href="{{alt_href}}" lang="{{alt_lang}}">{{alt_label}}</a> <a class="other" href="{{other_href}}">{{other_label}}</a></span>
   </header>
   <main>
 {{=content}}
   </main>
-  <footer>تطبيق «حفظتها» من مؤسسة صاغ الابتكارية</footer>
+  <footer>{{footer}}</footer>
 </div>
 </body>
 </html>
