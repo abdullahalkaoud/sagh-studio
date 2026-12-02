@@ -289,24 +289,35 @@ console.log("copied src/hafiztha/ -> dist/hafiztha/");
 // Static like the waitlist page: no GTM, no cookies.
 {
   const legalTemplate = fs.readFileSync(path.join(root, "src/hafiztha-legal/page.html"), "utf8");
-  const pages = {
-    privacy: { description: "وش يجمع تطبيق «حفظتها»، وليش، ووين ينحفظ، ومتى ينحذف، وكيف تتحكم فيه.", other: "terms", other_label: "شروط الاستخدام" },
-    terms: { description: "شروط استخدام تطبيق «حفظتها».", other: "privacy", other_label: "سياسة الخصوصية" },
+  // Arabic at /hafiztha/<page>, English at /hafiztha/en/<page> (Legal's translation; the Arabic text governs).
+  const legalLangs = {
+    ar: { dir: "rtl", suffix: "", base: "/hafiztha/", app_name: "حفظتها", home_aria: "حفظتها، الصفحة الرئيسية", footer: "تطبيق «حفظتها» من مؤسسة صاغ الابتكارية", alt_label: "English",
+      pages: { privacy: { description: "وش يجمع تطبيق «حفظتها»، وليش، ووين ينحفظ، ومتى ينحذف، وكيف تتحكم فيه.", label: "سياسة الخصوصية" }, terms: { description: "شروط استخدام تطبيق «حفظتها».", label: "شروط الاستخدام" } } },
+    en: { dir: "ltr", suffix: "-en", base: "/hafiztha/en/", app_name: "Hafiztha", home_aria: "Hafiztha, home page", footer: "Hafiztha is an app by Sagh Innovative Est., Riyadh", alt_label: "العربية",
+      pages: { privacy: { description: "What the Hafiztha app collects, why, where it is stored, when it is deleted, and how you control it.", label: "Privacy policy" }, terms: { description: "Terms of use of the Hafiztha app.", label: "Terms of use" } } },
   };
-  for (const [name, page] of Object.entries(pages)) {
-    const file = `src/hafiztha-legal/${name}.md`;
-    const body = markdown(fs.readFileSync(path.join(root, file), "utf8"), file).replace(/ class="legal__title"/g, "");
-    const title = (/<h1[^>]*>(.*?)<\/h1>/.exec(body) || [])[1];
-    if (!title) throw new Error(`${file}: the first line must be a "# " title`);
-    if (/[\[\]]/.test(body.replace(/<[^>]+>/g, ""))) throw new Error(`${file}: a [bracket] is left in the text: it is not the final version`);
-    const data = { content: body, title: title.replace(/<[^>]+>/g, ""), description: page.description, other_href: `/hafiztha/${page.other}`, other_label: page.other_label };
-    const html = legalTemplate.replace(/\{\{(=?)(\w+)\}\}/g, (_, raw, key) => {
-      if (data[key] == null || data[key] === "") throw new Error(`src/hafiztha-legal/page.html: no value for "${key}" (${name})`);
-      return raw ? data[key] : escape(data[key]);
-    });
-    const out = path.join(dist, "hafiztha", name, "index.html");
-    fs.mkdirSync(path.dirname(out), { recursive: true });
-    fs.writeFileSync(out, html);
-    console.log(`built ${path.relative(root, out)}`);
+  for (const [lang, L] of Object.entries(legalLangs)) {
+    const otherLang = lang === "ar" ? "en" : "ar";
+    for (const [name, page] of Object.entries(L.pages)) {
+      const other = name === "privacy" ? "terms" : "privacy";
+      const file = `src/hafiztha-legal/${name}${L.suffix}.md`;
+      const body = markdown(fs.readFileSync(path.join(root, file), "utf8"), file).replace(/ class="legal__title"/g, "");
+      const title = (/<h1[^>]*>(.*?)<\/h1>/.exec(body) || [])[1];
+      if (!title) throw new Error(`${file}: the first line must be a "# " title`);
+      if (/[\[\]]/.test(body.replace(/<[^>]+>/g, ""))) throw new Error(`${file}: a [bracket] is left in the text: it is not the final version`);
+      const data = {
+        lang, dir: L.dir, content: body, title: title.replace(/<[^>]+>/g, ""), description: page.description, app_name: L.app_name, home_aria: L.home_aria, footer: L.footer,
+        other_href: `${L.base}${other}`, other_label: L.pages[other].label,
+        alt_href: `${legalLangs[otherLang].base}${name}`, alt_lang: otherLang, alt_label: L.alt_label,
+      };
+      const html = legalTemplate.replace(/\{\{(=?)(\w+)\}\}/g, (_, raw, key) => {
+        if (data[key] == null || data[key] === "") throw new Error(`src/hafiztha-legal/page.html: no value for "${key}" (${lang} ${name})`);
+        return raw ? data[key] : escape(data[key]);
+      });
+      const out = path.join(dist, L.base.replace(/^\//, ""), name, "index.html");
+      fs.mkdirSync(path.dirname(out), { recursive: true });
+      fs.writeFileSync(out, html);
+      console.log(`built ${path.relative(root, out)}`);
+    }
   }
 }
