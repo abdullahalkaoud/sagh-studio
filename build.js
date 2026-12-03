@@ -292,9 +292,9 @@ console.log("copied src/hafiztha/ -> dist/hafiztha/");
   // Arabic at /hafiztha/<page>, English at /hafiztha/en/<page> (Legal's translation; the Arabic text governs).
   const legalLangs = {
     ar: { dir: "rtl", suffix: "", base: "/hafiztha/", app_name: "حفظتها", home_aria: "حفظتها، الصفحة الرئيسية", footer: "تطبيق «حفظتها» من مؤسسة صاغ الابتكارية", alt_label: "English",
-      pages: { privacy: { description: "وش يجمع تطبيق «حفظتها»، وليش، ووين ينحفظ، ومتى ينحذف، وكيف تتحكم فيه.", label: "سياسة الخصوصية" }, terms: { description: "شروط استخدام تطبيق «حفظتها».", label: "شروط الاستخدام" } } },
+      pages: { privacy: { description: "وش يجمع تطبيق «حفظتها»، وليش، ووين ينحفظ، ومتى ينحذف، وكيف تتحكم فيه.", label: "سياسة الخصوصية" }, terms: { description: "شروط استخدام تطبيق «حفظتها».", label: "شروط الاستخدام", anchors: { "sharing-lists": "٧. مشاركة القوائم" } } } },
     en: { dir: "ltr", suffix: "-en", base: "/hafiztha/en/", app_name: "Hafiztha", home_aria: "Hafiztha, home page", footer: "Hafiztha is an app by Sagh Innovative Est., Riyadh", alt_label: "العربية",
-      pages: { privacy: { description: "What the Hafiztha app collects, why, where it is stored, when it is deleted, and how you control it.", label: "Privacy policy" }, terms: { description: "Terms of use of the Hafiztha app.", label: "Terms of use" } } },
+      pages: { privacy: { description: "What the Hafiztha app collects, why, where it is stored, when it is deleted, and how you control it.", label: "Privacy policy" }, terms: { description: "Terms of use of the Hafiztha app.", label: "Terms of use", anchors: { "sharing-lists": "7. Sharing lists" } } } },
   };
   for (const [lang, L] of Object.entries(legalLangs)) {
     const otherLang = lang === "ar" ? "en" : "ar";
@@ -305,8 +305,17 @@ console.log("copied src/hafiztha/ -> dist/hafiztha/");
       const title = (/<h1[^>]*>(.*?)<\/h1>/.exec(body) || [])[1];
       if (!title) throw new Error(`${file}: the first line must be a "# " title`);
       if (/[\[\]]/.test(body.replace(/<[^>]+>/g, ""))) throw new Error(`${file}: a [bracket] is left in the text: it is not the final version`);
+      // Headings the app links to (card SAG-95): «قواعد المشاركة» in the app's share confirmation opens
+      // <terms>#sharing-lists. The heading is found by its words, so Legal's file stays as Legal wrote it;
+      // if the heading is renamed or moved the build fails instead of the link landing at the top of the page.
+      let content = body;
+      for (const [id, heading] of Object.entries(page.anchors || {})) {
+        const plain = `<h2>${escape(heading)}</h2>`;
+        if (content.split(plain).length !== 2) throw new Error(`${file}: expected exactly one heading "${heading}" (the app links to #${id})`);
+        content = content.replace(plain, `<h2 id="${id}">${escape(heading)}</h2>`);
+      }
       const data = {
-        lang, dir: L.dir, content: body, title: title.replace(/<[^>]+>/g, ""), description: page.description, app_name: L.app_name, home_aria: L.home_aria, footer: L.footer,
+        lang, dir: L.dir, content, title: title.replace(/<[^>]+>/g, ""), description: page.description, app_name: L.app_name, home_aria: L.home_aria, footer: L.footer,
         other_href: `${L.base}${other}`, other_label: L.pages[other].label,
         alt_href: `${legalLangs[otherLang].base}${name}`, alt_lang: otherLang, alt_label: L.alt_label,
       };
