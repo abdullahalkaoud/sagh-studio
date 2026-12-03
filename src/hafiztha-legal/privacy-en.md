@@ -4,7 +4,7 @@ Last updated: 3 December 2026
 
 Hafiztha (حفظتها) is an app where you keep your links, notes and places. This page tells you what we collect, why, where it is stored, when it is deleted, and how you control it. The Arabic version is the governing text; this is a translation.
 
-**In short:** your saves are yours. No ads, no analytics or tracking tools, and we do not sell your data or give it to advertisers. Your account and saves are stored inside Saudi Arabia. You can delete your account from inside the app at any time.
+**In short:** your saves are yours. No ads, no analytics or tracking tools of our own, and we do not sell your data or give it to advertisers. Your account and saves are stored inside Saudi Arabia. You can delete your account from inside the app at any time.
 
 ## 1. Who we are
 Hafiztha is an app by **Sagh (مؤسسة صاغ الابتكارية)**, a sole establishment in Riyadh, Saudi Arabia, commercial registration (unified national number) 7054787275. It is published on the App Store and Google Play under the name of the establishment's owner (Abdullah Alkaoud).
@@ -38,6 +38,7 @@ When you share a post to Hafiztha from another app, we take the link only and dr
 - When you choose a place for a save, we store: the place's identifier at Google, and the name you typed or confirmed. We do not store Google's name for the place, its address, rating or photos.
 - Your phone gets the place's coordinates from Google and keeps them on the phone temporarily (less than 30 days) to draw the map. They are not stored on our server.
 - Place search and the map run between your phone and Google directly: Google receives the text you type in the search, your IP address, the part of the map you view, and the app's language. We do not send it your email or your location.
+- The Google Maps library inside the app sends Google, by itself and for Google's own purposes: your phone's model and system version, crash and performance data from the library, your IP address, how you move the map (panning and zooming), and a pseudonymous identifier specific to the library, without your name or email (not the advertising identifier), that Google uses to measure use of its library. This data does not reach us, and we cannot turn it off while the map is in the app; it may start when the app starts, before you open the map.
 - "Open in Google Maps" opens Google Maps with the name you wrote.
 
 **Your subscription (if you subscribe)**
@@ -62,7 +63,7 @@ When you share a post to Hafiztha from another app, we take the link only and dr
 - That copy may be included in your phone's backup with Apple or Google, depending on your own device settings.
 - The sign-in key is kept in the device's secure storage.
 
-**What we do not collect:** your location, your contacts, the advertising identifier. The app asks for none of these permissions, and the map does not use your location. The app sees only the photo you pick yourself as a cover. There are no analytics, crash-reporting or advertising tools.
+**What we do not collect:** your location, your contacts, the advertising identifier. The app asks for none of these permissions, and the map does not use your location. The app sees only the photo you pick yourself as a cover. We have added no analytics, crash-reporting or advertising tools of our own; what the Google Maps library sends to Google is described above.
 We do not ask for sensitive data; please do not put health or financial information or ID numbers, yours or anyone else's, in your notes.
 
 ## 3. Why we use it
@@ -93,7 +94,7 @@ Oracle hosts the server and sends email on our behalf and does not use your data
 
 **Support mailbox:** your messages to support@sagh.co, and reports and unblock requests, are kept with our email provider, Google.
 
-**Transfer outside Saudi Arabia:** we do not store your account or saves outside the Kingdom. What leaves it, only to provide the service to you: verification of your sign-in with Apple or Google; the purchase identifier and your internal account number with your store; your place-search text and the place identifier with Google; and what reaches the support mailbox with our email provider, Google. These parties' servers are, or may be, outside the Kingdom.
+**Transfer outside Saudi Arabia:** we do not store your account or saves outside the Kingdom. What leaves it, only to provide the service to you: verification of your sign-in with Apple or Google; the purchase identifier and your internal account number with your store; your place-search text and the place identifier with Google; and what reaches the support mailbox with our email provider, Google. What the Google Maps library sends by itself (section 2) goes from your phone straight to Google's servers, for Google's own purposes. These parties' servers are, or may be, outside the Kingdom.
 
 We do not sell your data or share it with advertisers or data brokers. We disclose it to no one else unless a law obliges us or a competent authority requests it.
 
@@ -146,6 +147,7 @@ If we change this policy we update the date above and record the change here. If
 - 1 December 2026: first publication.
 - 1 December 2026: added preview pictures (requested by your phone directly from the source) and save covers (an emoji, or a photo that stays on your phone).
 - 1 December 2026: added the Hafiztha Plus subscription, the map and place search from Google, and the account deletion page.
+- 3 December 2026: clarified what the Google Maps library sends to Google by itself (device type, crash and performance data, map movement, and an identifier specific to the library).
 - 3 December 2026: added lists, sharing them with a link and reports about them, the archive limit, and exporting saves as an Excel file.
 
 ## 13. Contact
