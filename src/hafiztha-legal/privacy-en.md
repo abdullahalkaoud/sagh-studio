@@ -1,6 +1,6 @@
 # Hafiztha privacy policy
 
-Last updated: 1 December 2026
+Last updated: 3 December 2026
 
 Hafiztha (حفظتها) is an app where you keep your links, notes and places. This page tells you what we collect, why, where it is stored, when it is deleted, and how you control it. The Arabic version is the governing text; this is a translation.
 
@@ -23,6 +23,7 @@ We have not appointed a data protection officer; the owner answers privacy reque
 **Your saves**
 - The link you save, and the app or site it came from (read from the link itself).
 - The type you choose or add, your note, your tags, the cover emoji if you chose one, and the "favourite", "archived" and "visited" marks.
+- Your lists: each list's name and the saves in it.
 - The dates of saving and editing, and the last time you opened the save (for the "old, not revisited" filter).
 
 We do not download the clip, and we do not store its picture, title, description or author. Our server does not open the link or read the post.
@@ -45,6 +46,13 @@ When you share a post to Hafiztha from another app, we take the link only and dr
 - Payment itself is with Apple or Google Play. We do not receive your card details or your name with them.
 - At purchase we send the store an internal number for your Hafiztha account (not your email), so the purchase is linked to your account.
 
+**Shared lists and reports**
+- If you share a list with a link, its name, cover emoji, links, each link's type and the place name you wrote become available to anyone with the link. Your notes, tags, name and email do not appear. We record the time you agreed to share and the version of the text you agreed to.
+- The list page has no cookies or tracking tools, and we do not log the IP address of people who open it.
+- If someone reports a list: we keep the reason and details of the report, the reporter's email if they gave one, and a hash of the report's source (not the IP address itself) so a repeated report is not counted twice. We do not tell the list's owner who reported.
+- If your account is stopped from sharing and you ask for the block to be lifted: we keep your request, your message if you wrote one, and our decision.
+- Reports and unblock requests reach our support mailbox and are reviewed by the owner. With them he sees the reported list, the reporter's email if given, and, for an unblock request, the account's email and the names of its stopped lists.
+
 **Technical data**
 - The server log records for each request: the time, the kind of request and the result. It does not record your IP address, email, links or notes.
 - To prevent abuse (such as guessing sign-in codes) we keep a hash of the IP address, not the address, deleted within two days.
@@ -61,7 +69,7 @@ We do not ask for sensitive data; please do not put health or financial informat
 - To run the app for you: keep your saves, sync them across your devices, search them, and show your places on the map.
 - To sign you in and protect your account.
 - To activate your subscription and verify it with the store.
-- To protect the service from abuse.
+- To protect the service from abuse, and to review reports about shared lists and unblock requests.
 
 We do not use your saves for advertising or to train AI models, and we do not build a profile of you for anything other than running the app.
 The emails we send: the sign-in code, and the code confirming account deletion if you ask for it on the deletion page. We send no promotional messages without your separate consent.
@@ -69,6 +77,7 @@ The emails we send: the sign-in code, and the code confirming account deletion i
 ## 4. Legal basis
 - **Your consent** when you create the account (Saudi Personal Data Protection Law, Article 5); you can withdraw it by deleting your account.
 - **Performance of our agreement with you:** the terms of use you accepted, and your subscription if any (Article 6).
+- **Sharing a list:** your consent at the time of sharing; you withdraw it by stopping the share.
 
 Without an email address or an Apple or Google account we cannot create an account for you. Everything you write in your saves is optional, and subscribing is optional.
 
@@ -82,7 +91,9 @@ Oracle hosts the server and sends email on our behalf and does not use your data
 - **Google (map and place search):** as in section 2. Google keeps and uses what it receives under its privacy policy: https://policies.google.com/privacy
 - **YouTube and public websites:** the preview picture request, as in section 2.
 
-**Transfer outside Saudi Arabia:** we do not store your account or saves outside the Kingdom. What leaves it, only to provide the service to you: verification of your sign-in with Apple or Google; the purchase identifier and your internal account number with your store; and your place-search text and the place identifier with Google. These parties' servers are, or may be, outside the Kingdom.
+**Support mailbox:** your messages to support@sagh.co, and reports and unblock requests, are kept with our email provider, Google.
+
+**Transfer outside Saudi Arabia:** we do not store your account or saves outside the Kingdom. What leaves it, only to provide the service to you: verification of your sign-in with Apple or Google; the purchase identifier and your internal account number with your store; your place-search text and the place identifier with Google; and what reaches the support mailbox with our email provider, Google. These parties' servers are, or may be, outside the Kingdom.
 
 We do not sell your data or share it with advertisers or data brokers. We disclose it to no one else unless a law obliges us or a competent authority requests it.
 
@@ -91,6 +102,9 @@ If the app is transferred to another party (sale or merger), we will tell you be
 ## 6. How long we keep it
 - **Your account and saves:** as long as your account exists.
 - **A save you delete:** its content (link, note, tags) is erased from the database; its number and deletion date remain, with no content, so your devices stay in sync, until you delete your account.
+- **Shared lists:** if your subscription ends the link is disabled and works again when you renew. The link stops at once and for good when you stop sharing; we keep a record of the stopped link, without the list's content, until you delete your account, so it cannot work again.
+- **Reports:** we delete the reporter's email 90 days after our decision on the report, and delete the report record 12 months after the decision.
+- **Unblock requests:** as long as your account exists.
 - **Subscription data:** as long as your account exists, including after the subscription ends, so we know your status if you return. For store notifications we keep only their number, for 30 days.
 - **After you delete your account:** sign-in stops at once; your data (including subscription data) is removed from the database within 7 days at most (usually within an hour) and from backups within 30 days at most.
 - **Backups:** kept 7 to 14 days, then erased automatically.
@@ -99,11 +113,11 @@ If the app is transferred to another party (sale or merger), we will tell you be
 - **Deletion log:** we keep only the date deletion was requested and the date it was done, with no email and nothing that identifies you.
 
 ## 7. Your rights and how to use them
-- **Know and access:** your saves are visible to you in the app. A locked save (over the free plan's limit) appears as a locked item without its details; you can ask us for a copy of it, or to delete it, at any time.
+- **Know and access:** your saves are visible to you in the app. A locked save (over the free plan's limit) appears as a locked item without its details; its full details are in the export file.
 - **Correct:** edit any open save in the app.
-- **Delete:** any open save in the app, or your whole account from "Account" → "Delete my account and all my data".
-- **A copy of your data:** ask us and we will send you an electronic file with all your saves, open and locked.
-- **Withdraw consent:** by deleting your account, and by turning preview pictures off in settings.
+- **Delete:** any save, open, locked or archived, in the app. Or your whole account from "Account" → "Delete my account and all my data".
+- **A copy of your data:** from "Account" → "Export your saves": an Excel file made on your phone with all your saves, open, locked and archived, with their links, notes, tags, places and dates. For the rest of your data, such as your lists' names, ask us.
+- **Withdraw consent:** by deleting your account, by stopping the sharing of a list, and by turning preview pictures off in settings.
 
 For any request, email support@sagh.co. We reply within 30 days; if we need more time we will tell you why before then. We may ask you to confirm that you own the account.
 
@@ -132,6 +146,7 @@ If we change this policy we update the date above and record the change here. If
 - 1 December 2026: first publication.
 - 1 December 2026: added preview pictures (requested by your phone directly from the source) and save covers (an emoji, or a photo that stays on your phone).
 - 1 December 2026: added the Hafiztha Plus subscription, the map and place search from Google, and the account deletion page.
+- 3 December 2026: added lists, sharing them with a link and reports about them, the archive limit, and exporting saves as an Excel file.
 
 ## 13. Contact
 Sagh (مؤسسة صاغ الابتكارية) · Riyadh · support@sagh.co · sagh.co/hafiztha
