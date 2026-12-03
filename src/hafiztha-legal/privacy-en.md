@@ -72,7 +72,7 @@ We do not ask for sensitive data; please do not put health or financial informat
 - To protect the service from abuse, and to review reports about shared lists and unblock requests.
 
 We do not use your saves for advertising or to train AI models, and we do not build a profile of you for anything other than running the app.
-The emails we send: the sign-in code, and the code confirming account deletion if you ask for it on the deletion page. We send no promotional messages without your separate consent.
+The emails we send: the sign-in code, the code confirming account deletion if you ask for it on the deletion page, and our reply to an unblock request if you made one. We send no promotional messages without your separate consent.
 
 ## 4. Legal basis
 - **Your consent** when you create the account (Saudi Personal Data Protection Law, Article 5); you can withdraw it by deleting your account.
@@ -103,7 +103,7 @@ If the app is transferred to another party (sale or merger), we will tell you be
 - **Your account and saves:** as long as your account exists.
 - **A save you delete:** its content (link, note, tags) is erased from the database; its number and deletion date remain, with no content, so your devices stay in sync, until you delete your account.
 - **Shared lists:** if your subscription ends the link is disabled and works again when you renew. The link stops at once and for good when you stop sharing; we keep a record of the stopped link, without the list's content, until you delete your account, so it cannot work again.
-- **Reports:** we delete the reporter's email 90 days after our decision on the report, and delete the report record 12 months after the decision.
+- **Reports:** we delete the reporter's email 90 days after our decision on the report, and delete the report record 12 months after the decision. A report that has not been decided is deleted in full 365 days after we receive it.
 - **Unblock requests:** as long as your account exists.
 - **Subscription data:** as long as your account exists, including after the subscription ends, so we know your status if you return. For store notifications we keep only their number, for 30 days.
 - **After you delete your account:** sign-in stops at once; your data (including subscription data) is removed from the database within 7 days at most (usually within an hour) and from backups within 30 days at most.

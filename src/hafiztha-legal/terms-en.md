@@ -68,7 +68,7 @@ The app keeps the link and your own words. A save opens in its original app or s
 - You are responsible for the list you share. Sagh does not review lists before they are published, and checks them automatically only in a limited way; the check may refuse to share a list or stop its link after you edit it.
 - Anyone can report a list to us with the "Report" button on its page or from inside the app. We review a report within 7 working days. The link stops automatically before review if reports accumulate or if the report is about minors or threats, and you cannot share the list again until we have reviewed it.
 - If a list breaks these rules we stop its link and tell you why in the app; we do not tell you who reported. If you think the decision is wrong, write to support@sagh.co. For a serious or repeated breach we stop your account from sharing lists; your account, saves and lists remain yours.
-- If your account is stopped from sharing, you can ask for the block to be lifted from "Account", and we review your request and reply to you within 7 working days. If it is refused you can ask again after 24 hours.
+- If your account is stopped from sharing, you can ask for the block to be lifted from "Account", and we review your request and reply to you within 7 working days, in the app and at your account's email. If it is refused you can ask again after 24 hours.
 - Where the law obliges us, we report to the competent authority and give it what it requests.
 
 ## 8. What is not allowed
