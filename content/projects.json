@@ -1,6 +1,32 @@
 {
   "items": [
     {
+      "summary_en": "Brain Memo records your meetings, lectures and calls, then transcribes, summarizes and answers questions about them. All of it runs on your phone. Nothing is uploaded on internet",
+      "summary_ar": "يسجّل Brain Memo اجتماعاتك ومحاضراتك ومكالماتك، ثم يحوّلها إلى نص ويلخّصها ويجيب عن أسئلتك حولها. كل هذا يصير على جوالك، ولا يُرفع منه شيء على الانترنت ويبقى بسريه تامه",
+      "category_en": "IOS + Android App",
+      "image_fit": "cover",
+      "url": "https://brainmemo.app/ar/",
+      "title_en": "Brain Memo",
+      "category_ar": "تطبيق IOS + Android",
+      "status": "live",
+      "title_ar": "برين ميمو",
+      "image": "/assets/uploads/screenshot-2026-10-31-at-8.31.42 pm.png",
+      "year": "2026"
+    },
+    {
+      "summary_en": "Share any link to Hafiztha and it is saved. Sort it by type and tag, then find it with your own words. First-time subscribers try Plus free for 7 days.",
+      "summary_ar": "شارك أي رابط لـ«حفظتها» وينحفظ. رتّبه بنوع ووسم، ودوّر عليه بالعربي وباللهجة. والمشترك لأول مرة يجرّب «حفظتها بلس» ٧ أيام مجاناً: محفوظات بدون حد وأماكنك على خريطة عرض",
+      "category_en": "IOS + Android App",
+      "image_fit": "cover",
+      "url": "https://sagh.co/hafiztha/",
+      "title_en": "Hafiztha",
+      "category_ar": "تطبيق IOS + Android",
+      "status": "live",
+      "title_ar": "حفظتها",
+      "image": "/assets/uploads/screenshot-2026-12-05-082419.png",
+      "year": "2026"
+    },
+    {
       "summary_en": "Brand identity and website for a podcast that analyses the financial market",
       "image_bg": "#14161a",
       "summary_ar": "هوية بصرية وموقع إلكتروني لبودكاست يحلّل سوق المال",
@@ -25,32 +51,6 @@
       "status": "live",
       "title_ar": "جيملي",
       "image": "/assets/uploads/gymly-app-mockup.webp",
-      "year": "2026"
-    },
-    {
-      "summary_en": "Brain Memo records your meetings, lectures and calls, then transcribes, summarizes and answers questions about them. All of it runs on your phone. Nothing is uploaded on internet",
-      "summary_ar": "يسجّل Brain Memo اجتماعاتك ومحاضراتك ومكالماتك، ثم يحوّلها إلى نص ويلخّصها ويجيب عن أسئلتك حولها. كل هذا يصير على جوالك، ولا يُرفع منه شيء على الانترنت ويبقى بسريه تامه",
-      "category_en": "IOS + Android App",
-      "image_fit": "cover",
-      "url": "https://brainmemo.app/ar/",
-      "title_en": "Brain Memo",
-      "category_ar": "تطبيق IOS + Android",
-      "status": "live",
-      "title_ar": "برين ميمو",
-      "image": "/assets/uploads/screenshot-2026-10-31-at-8.31.42 pm.png",
-      "year": "2026"
-    },
-    {
-      "summary_en": "Share any link to Hafiztha and it is saved. Sort it by type and tag, then find it with your own words. First-time subscribers try Plus free for 7 days.",
-      "summary_ar": "شارك أي رابط لـ«حفظتها» وينحفظ. رتّبه بنوع ووسم، ودوّر عليه بالعربي وباللهجة. والمشترك لأول مرة يجرّب «حفظتها بلس» ٧ أيام مجاناً: محفوظات بدون حد وأماكنك على خريطة عرض",
-      "category_en": "IOS + Android App",
-      "image_fit": "cover",
-      "url": "https://sagh.co/hafiztha/",
-      "title_en": "Hafiztha",
-      "category_ar": "تطبيق IOS + Android",
-      "status": "live",
-      "title_ar": "حفظتها",
-      "image": "/assets/uploads/screenshot-2026-12-05-082419.png",
       "year": "2026"
     },
     {
