@@ -53,6 +53,19 @@
       "title_ar": "سناكشيز",
       "image": "/assets/projects/snackches.webp",
       "year": "2020"
+    },
+    {
+      "summary_en": "Share any link to Hafiztha and it is saved. Sort it by type and tag, then find it with your own words. First-time subscribers try Plus free for 7 days.",
+      "summary_ar": "شارك أي رابط لـ«حفظتها» وينحفظ. رتّبه بنوع ووسم، ودوّر عليه بالعربي وباللهجة. والمشترك لأول مرة يجرّب «حفظتها بلس» ٧ أيام مجاناً: محفوظات بدون حد وأماكنك على خريطة عرض",
+      "category_en": "IOS + Android App",
+      "image_fit": "cover",
+      "url": "https://sagh.co/hafiztha/",
+      "title_en": "Hafiztha",
+      "category_ar": "تطبيق IOS + Android",
+      "status": "live",
+      "title_ar": "حفظتها",
+      "image": "/assets/uploads/screenshot-2026-12-05-082419.png",
+      "year": "2026"
     }
   ]
 }
