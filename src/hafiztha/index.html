@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>حفظتها — كل شي حفظته، تلقاه</title>
-<meta name="description" content="مكتبة عربية لكل مقطع تحفظه من تيك توك وانستقرام وسناب وإكس، تبحث فيها بالعربي وتشوف الأماكن على خريطة. سجّل اهتمامك قبل الإطلاق.">
-<meta name="robots" content="noindex">
-<!-- SAG-48 waitlist page v2 (2026-11-28). DRAFT, not published. Planned path: sagh.co/hafiztha/ (fonts at ../fonts/).
-     Form -> Google Sheet through an Apps Script web app (validation/sheets/Code.gs). No cookies, no analytics, no WhatsApp.
+<meta name="description" content="مكتبة عربية لكل مقطع تحفظه من تيك توك وانستقرام وسناب وإكس، تبحث فيها بالعربي وتشوف الأماكن على خريطة. حمّله مجاناً من App Store و Google Play.">
+<!-- SAG-102 (2026-12-04): the waitlist form is replaced by the two store badges (official artwork in badges/, from developer.apple.com and play.google.com).
+     The waitlist (SAG-48) wrote to a Google Sheet; its consent promised one email at launch and deletion after launch: see card SAG-102.
+     No cookies, no analytics, no form on this page.
      Design references from Mobbin: Opacity hero (floating labels, chosen by Abdullah 2026-11-28, direction 5), Base (phone + waitlist), Norma (how-it-works cards), Monarch (segmented answers). -->
 <style>
 @font-face{font-family:"Alexandria";src:url("../fonts/alexandria.woff2") format("woff2");font-weight:100 900;font-display:swap}
@@ -100,6 +100,13 @@ form .btn{width:100%;margin-top:14px}
 .thanks{display:none;text-align:center;background:#fff;border:1.5px solid var(--ink);border-radius:28px;padding:40px 28px}
 .thanks h3{font-family:"Alexandria";font-size:28px;margin:10px 0 6px}
 .thanks .ok{width:64px;height:64px;border-radius:50%;background:var(--accent);border:1.5px solid var(--ink);display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:30px}
+.stores{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;align-items:center}
+.stores a{display:inline-flex;align-items:center;border-radius:10px}
+.stores a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.stores .as{height:54px;width:auto}
+.stores .gp{height:78px;width:auto;margin:-12px -10px}
+.get{background:#fff;border-radius:28px;padding:32px 28px;box-shadow:var(--card)}.get h3{font-family:"Alexandria";font-size:28px;margin:0 0 6px}.get .stores{justify-content:flex-start;margin-top:20px}
+.price{color:var(--mid);font-size:15px;margin:14px 0 0}
 footer{padding:36px 0 60px;font-size:14px;color:var(--mid);border-top:1.5px solid var(--line)}
 @media (max-width:900px){.tg{display:none}.hero{min-height:0;padding-top:40px}.steps,.prom,.demo,.wl{grid-template-columns:1fr}.step .shot{height:260px}.nav .pill{display:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
@@ -132,7 +139,7 @@ footer{border-top-width:1px}
 <div class="wrap">
 <header class="nav">
   <a class="logo" href="#top" aria-label="حفظتها"><i></i>حفظتها</a>
-  <div class="right"><span class="pill">قبل الإطلاق</span><a class="btn sm" href="#join" data-open>سجّل اهتمامك</a></div>
+  <div class="right"><span class="pill">آيفون وأندرويد</span><a class="btn sm" href="#get">حمّل التطبيق</a></div>
 </header>
 
 <div class="hero" id="top">
@@ -145,11 +152,11 @@ footer{border-top-width:1px}
   <div class="tg" style="--c:#c98500;right:10%;top:560px" aria-hidden="true"><i></i><span><b>كشته · الثمامة</b></span></div>
   <div class="tg" style="--c:#16130f;left:10%;top:540px" aria-hidden="true"><i></i><span><b>حلويات · الخبر</b></span></div>
   <div class="tg" style="--c:#3b6fd8;left:44%;top:610px" aria-hidden="true"><i></i><span><b>تمرين ظهر</b></span></div>
-  <span class="eyebrow"><b>قريباً</b> مكتبة عربية لمحفوظاتك</span>
+  <span class="eyebrow"><b>متوفر الحين</b> مكتبة عربية لمحفوظاتك</span>
   <h1>محفوظاتك مو بس <span class="hl">علامة حفظ</span></h1>
   <p class="lead">تحفظ مقطع كوفي أو وصفة أو فكرة، وبعد أسبوعين ما تلقاه، «حفظتها» يجمع محفوظاتك من كل التطبيقات في مكان واحد: تبحث فيها بالعربي، والأماكن تطلع لك على خريطة</p>
-  <div class="cta"><a class="btn" href="#join" data-open>أبي أجربه أول ما يجهز</a><a class="btn ghost" href="#how">كيف يشتغل؟</a></div>
-  <p class="note">التسجيل اسم وإيميل بس، بدون إعلانات، وبدون بيع بيانات</p>
+  <div class="stores"><a href="https://apps.apple.com/sa/app/id6841130664" rel="noopener" aria-label="حمّل «حفظتها» من App Store"><img class="as" src="badges/app-store-en.svg" alt="Download on the App Store" width="162" height="54"></a><a href="https://play.google.com/store/apps/details?id=co.sagh.hafiztha" rel="noopener" aria-label="حمّل «حفظتها» من Google Play"><img class="gp" src="badges/google-play-en.png" alt="Get it on Google Play" width="202" height="78"></a></div>
+  <p class="note">مجاني لـ100 محفوظ، بدون إعلانات، وبدون بيع بيانات</p>
 </div>
 
 <div class="strip" aria-label="المنصات"><span>محفوظاتك من</span><b>TikTok</b><b>Instagram</b><b>Snapchat</b><b>X</b><b>YouTube</b><span>في مكان واحد</span></div>
@@ -189,65 +196,19 @@ footer{border-top-width:1px}
   </div>
 </section>
 
-<section id="join">
+<section id="get">
   <div class="wl">
     <div class="phone" aria-hidden="true"><img src="shots/05-map.png" alt="" loading="lazy"></div>
-    <div id="box">
-      <div class="teaser"><h3>تبي تكون من أول اللي يجربونه؟</h3><p style="color:var(--mid);margin:0 0 20px">سجّل اسمك وإيميلك، وجاوب سؤال واحد عن السعر، نبلغك أول ما تفتح التجربة</p><button class="btn" type="button" data-open>أبي أجربه أول ما يجهز</button></div>
-      <form id="wl" novalidate>
-        <h3>سجّل اهتمامك</h3>
-        <p style="margin:0;color:var(--mid)">نبلغك أول ما تفتح التجربة، ما نرسل لك شي غيرها</p>
-        <label class="f" for="nm">الاسم</label>
-        <input type="text" id="nm" name="name" autocomplete="name" maxlength="80" required>
-        <label class="f" for="em">الإيميل</label>
-        <input type="email" id="em" name="email" autocomplete="email" maxlength="120" required inputmode="email">
-        <fieldset style="border:0;padding:0;margin:0"><legend class="f" style="font-weight:600;font-size:15px;margin:18px 0 6px">لو التطبيق جاهز، تدفع <b>49 ريال بالسنة</b>؟ <span style="color:var(--mid);font-weight:400">(فيه نسخة مجانية لـ100 محفوظ، والخريطة للمشتركين)</span></legend>
-          <div class="seg">
-            <label><input type="radio" name="price" value="yes_49"><span>نعم</span></label>
-            <label><input type="radio" name="price" value="lower"><span>بسعر أقل</span></label>
-            <label><input type="radio" name="price" value="free_only"><span>المجاني يكفيني</span></label>
-          </div>
-        </fieldset>
-        <div class="hp" aria-hidden="true"><label>اتركه فاضي<input type="text" name="hp_extra" tabindex="-1" autocomplete="off"></label></div>
-        <label class="consent"><input type="checkbox" id="cs" name="consent" required><span id="consent-text">أوافق إن مؤسسة صاغ الابتكارية تحفظ اسمي وإيميلي وجوابي عن السعر في جدول على Google Sheets (خوادمه ممكن تكون خارج المملكة)، عشان تعرف مدى الاهتمام بـ«حفظتها» وتبلغني بالإيميل لما تفتح التجربة، وما تستخدمها لغير كذا، تحذفها بعد الإطلاق أو خلال 12 شهر أيهما أقرب، أو متى ما طلبت على واتساب <span dir="ltr">+966558000321</span>، عمري 18 أو أكثر</span></label>
-        <div class="err" id="err" role="alert"></div>
-        <button class="btn" type="submit" id="send">أرسل</button>
-        <p class="note" style="font-size:13px;margin-top:12px">المسؤول عن بياناتك: مؤسسة صاغ الابتكارية، الرياض، لك تطلب نسخة من بياناتك أو تصحيحها أو حذفها في أي وقت على الإيميل <a href="mailto:support@sagh.co" dir="ltr">support@sagh.co</a>، ونرد خلال 30 يوماً · <a href="/privacy">سياسة الخصوصية</a></p>
-      </form>
-      <div class="thanks" id="thanks" role="status" tabindex="-1"><span class="ok" aria-hidden="true">✓</span><h3>وصل، شكراً <span id="thx-name"></span></h3><p style="color:var(--mid);margin:0">بنراسلك على إيميلك لما تفتح التجربة، مرة وحدة، ولو تبي نحذف بياناتك قبلها، راسلنا على واتساب <span dir="ltr">+966558000321</span></p></div>
+    <div class="get">
+      <h3>حمّل «حفظتها»</h3>
+      <p style="color:var(--mid);margin:0">مجاني للآيفون والأندرويد. احفظ أول رابط من زر المشاركة في أي تطبيق</p>
+      <div class="stores"><a href="https://apps.apple.com/sa/app/id6841130664" rel="noopener" aria-label="حمّل «حفظتها» من App Store"><img class="as" src="badges/app-store-en.svg" alt="Download on the App Store" width="162" height="54"></a><a href="https://play.google.com/store/apps/details?id=co.sagh.hafiztha" rel="noopener" aria-label="حمّل «حفظتها» من Google Play"><img class="gp" src="badges/google-play-en.png" alt="Get it on Google Play" width="202" height="78"></a></div>
+      <p class="price">النسخة المجانية لـ100 محفوظ. «حفظتها بلس» للمحفوظات بلا حد، وخريطة أماكنك، ومشاركة القوائم: 9.99 ريال بالشهر أو 99 ريال بالسنة، وأول 7 أيام مجاناً للمشترك لأول مرة</p>
     </div>
   </div>
 </section>
 
-<footer>«حفظتها» مشروع تحت التجربة من مؤسسة صاغ الابتكارية، الرياض، للتواصل: <a href="mailto:support@sagh.co" dir="ltr">support@sagh.co</a>، الشاشات تصور مبدئي ومحتواها خيالي، ما فيه ملفات تتبع ولا تحليلات في هالصفحة<br>«حفظتها» غير تابع لـ TikTok أو Instagram أو Snapchat أو X أو YouTube ولا مدعوم منها</footer>
+<footer>«حفظتها» تطبيق من مؤسسة صاغ الابتكارية، الرياض، للتواصل: <a href="mailto:support@sagh.co" dir="ltr">support@sagh.co</a> · <a href="terms/">الشروط</a> · <a href="privacy/">الخصوصية</a> · <a href="en/terms/">English</a><br>محتوى الشاشات للتوضيح، وما فيه ملفات تتبع ولا تحليلات في هالصفحة<br>Apple و App Store علامتان تجاريتان لشركة Apple Inc. و Google Play علامة تجارية لشركة Google LLC<br>«حفظتها» غير تابع لـ TikTok أو Instagram أو Snapchat أو X أو YouTube ولا مدعوم منها</footer>
 </div>
-<script>
-/* Fill these after the Apps Script web app is deployed (validation/sheets/SETUP.md). Empty endpoint = form shows a notice and sends nothing. */
-var SHEET_ENDPOINT = "https://script.google.com/macros/s/AKfycbwbYbD4Mcvc6nWV6MGY9QqvPaGHS7JKsYOXrcfi87vNzKTVeuPy8hrfRkU-GsP2sCo-JQ/exec";            // https://script.google.com/macros/s/<id>/exec
-var SHEET_TOKEN = "ksuvdC3jyh91H8LwUq9B2nXs";               // same value as WAITLIST_TOKEN in Script Properties (anti-spam, not a secret)
-var PRODUCT = "hafiztha";
-var CONSENT_VERSION = "2026-11-28";
-
-var form = document.getElementById("wl"), err = document.getElementById("err"), box = document.getElementById("box");
-function q(n){ return form.elements[n]; }
-document.querySelectorAll("[data-open]").forEach(function(a){ a.addEventListener("click", function(e){ e.preventDefault(); box.classList.add("open"); document.getElementById("join").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); setTimeout(function(){ q("name").focus({preventScroll:true}); }, 450); }); });
-form.addEventListener("submit", function(e){
-  e.preventDefault(); err.textContent = "";
-  var name = q("name").value.trim(), email = q("email").value.trim(), price = (form.querySelector("input[name=price]:checked") || {}).value || "";
-  if (name.length < 2) { err.textContent = "اكتب اسمك"; q("name").focus(); return; }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = "الإيميل مو واضح، تأكد منه"; q("email").focus(); return; }
-  if (!price) { err.textContent = "اختر جواب لسؤال السعر"; return; }
-  if (!q("consent").checked) { err.textContent = "نحتاج موافقتك عشان نحفظ بياناتك"; q("consent").focus(); return; }
-  if (!SHEET_ENDPOINT) { err.textContent = "التسجيل يفتح قريباً، الصفحة تحت التجهيز"; return; }
-  var payload = { token: SHEET_TOKEN, product: PRODUCT, name: name, email: email, price: price,
-    consent: true, consent_version: CONSENT_VERSION, hp_extra: q("hp_extra").value,
-    page_url: (location.origin + location.pathname).slice(0, 200), submitted_at: new Date().toISOString() };
-  document.getElementById("send").disabled = true;
-  // text/plain + no-cors = simple request, no preflight; the response cannot be read, so we confirm after sending.
-  fetch(SHEET_ENDPOINT, { method: "POST", mode: "no-cors", credentials: "omit", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) })
-    .then(done, function(){ document.getElementById("send").disabled = false; err.textContent = "ما وصل الإرسال، جرب مرة ثانية"; });
-  function done(){ box.classList.remove("open"); document.querySelector(".teaser").style.display = "none"; form.style.display = "none"; document.getElementById("thx-name").textContent = name.split(/\s+/)[0]; var t = document.getElementById("thanks"); t.style.display = "block"; t.focus(); }
-});
-</script>
 </body>
 </html>
