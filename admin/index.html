@@ -9,9 +9,20 @@
   <style>
     /* Arabic fields: dir="auto" (set below) makes them right-aligned; this keeps mixed text readable */
     input[type="text"], textarea { unicode-bidi: plaintext; }
+    /* Link to the Sagh dashboard (SAG-125): a small fixed pill, outside Decap's own root */
+    .sagh-dash-link {
+      position: fixed; left: 16px; bottom: 16px; z-index: 2147483000;
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px;
+      border-radius: 999px; background: #d1ff33; color: #1a1a17; box-shadow: 0 3px 0 #a6c41a;
+      font: 700 13px/1 system-ui, sans-serif; text-decoration: none;
+    }
+    .sagh-dash-link:hover { transform: translateY(-1px); box-shadow: 0 4px 0 #a6c41a; }
+    .sagh-dash-link:focus-visible { outline: 2px solid #4f6200; outline-offset: 3px; }
+    @media print { .sagh-dash-link { display: none; } }
   </style>
 </head>
 <body>
+  <a class="sagh-dash-link" href="/admin/dashboard/" lang="ar">لوحة صاغ</a>
   <!-- Decap CMS reads ./config.yml; we start it by hand to point the GitHub login at this site -->
   <script>window.CMS_MANUAL_INIT = true;</script>
   <script src="https://unpkg.com/decap-cms@3.16.3/dist/decap-cms.js"></script>
