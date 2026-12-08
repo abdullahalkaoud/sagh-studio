@@ -4,10 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>لوحة صاغ (نموذج تجريبي)</title>
-  <!-- SAG-125: local clickable prototype. Fake data only, held in memory. Not part of the site build. -->
-  <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="dashboard.css">
+  <meta name="referrer" content="same-origin">
+  <title>لوحة صاغ</title>
+  <!-- SAG-125: Sagh dashboard. The Worker serves it only with a valid session (see worker.js).
+       This file holds no data: leads come from /api/dash/data; everything marked "demo" is fake. -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23d1ff33'/%3E%3Ctext x='15.5' y='23.5' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-weight='700' font-size='21' letter-spacing='-0.5' fill='%231a1a17'%3Es%3Ctspan font-size='15' dy='-5'%3E%2A%3C/tspan%3E%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/admin/dashboard/dashboard.css">
 </head>
 <body>
   <a class="skip" href="#main" data-i18n="skip">تخطَّ إلى المحتوى</a>
@@ -15,7 +17,7 @@
   <div class="app">
     <aside class="sidebar" aria-label="القائمة" data-i18n-aria="navLabel">
       <div class="brand">
-        <span class="brand-mark" data-i18n="brand">صاغ</span>
+        <span class="brand__name">sagh*</span>
         <span class="brand-sub" data-i18n="brandSub">لوحة الإدارة</span>
       </div>
       <nav>
@@ -34,7 +36,11 @@
             <span data-i18n="nav.products">المنتجات</span></button></li>
         </ul>
       </nav>
-      <p class="sidebar-note" data-i18n="sidebarNote">نموذج محلي. البيانات وهمية وتُمسح عند إعادة التحميل.</p>
+      <section class="sources" aria-labelledby="sourcesTitle">
+        <h2 class="sources__title" id="sourcesTitle" data-i18n="sources.title">من وين الأرقام</h2>
+        <ul class="sources__list" id="sources"></ul>
+        <p class="sources__time" id="sourcesTime"></p>
+      </section>
     </aside>
 
     <div class="main-col">
@@ -45,29 +51,39 @@
           <kbd id="searchKbd">Ctrl K</kbd>
         </button>
         <div class="topbar-end">
-          <span class="demo-badge" data-i18n="demo">بيانات تجريبية</span>
-          <button class="lang-toggle" id="langToggle" type="button" lang="en">English</button>
+          <button class="nav__lang" id="langToggle" type="button" lang="en">EN</button>
+          <a class="signout" id="signout" href="/api/dash/logout">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10"/></svg>
+            <span data-i18n="signout">خروج</span>
+          </a>
         </div>
       </header>
 
       <main id="main" tabindex="-1">
+        <noscript><p class="note">تحتاج اللوحة JavaScript. / The dashboard needs JavaScript.</p></noscript>
+        <p class="loading" id="loading" role="status" data-i18n="loading">نجيب الأرقام…</p>
+
         <!-- REPORT -->
-        <section class="view" id="view-report" data-view-panel="report" aria-labelledby="h-report">
+        <section class="view" id="view-report" data-view-panel="report" aria-labelledby="h-report" hidden>
           <div class="print-head" aria-hidden="true">
-            <span class="brand-mark" data-i18n="brand">صاغ</span>
+            <span class="brand__name">sagh*</span>
             <span data-i18n="printTitle">تقرير المبيعات</span>
             <span id="printDate"></span>
-            <span class="demo-badge" data-i18n="demo">بيانات تجريبية</span>
+            <span class="src" data-src-for="deals"></span>
           </div>
           <div class="view-head">
-            <div>
-              <h1 id="h-report" data-i18n="report.title">التقرير</h1>
-              <p class="view-sub" data-i18n="report.sub">أهداف 90 يومًا: 16 نوفمبر 2026 إلى 14 فبراير 2027</p>
+            <div class="view-head__text">
+              <p class="eyebrow" data-i18n="report.eyebrow">أهداف 90 يوم</p>
+              <h1 id="h-report"><span data-i18n="report.title1">وين</span> <em data-i18n="report.title2">وصلنا</em></h1>
+              <p class="view-sub" data-i18n="report.sub">من 16 نوفمبر 2026 إلى 14 فبراير 2027</p>
             </div>
-            <button class="btn" id="printBtn" type="button">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg>
-              <span data-i18n="report.print">اطبع التقرير</span>
-            </button>
+            <div class="view-head__end">
+              <span class="src" data-src-for="deals"></span>
+              <button class="btn" id="printBtn" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg>
+                <span data-i18n="report.print">اطبع التقرير</span>
+              </button>
+            </div>
           </div>
           <div class="kpis" id="kpis"></div>
           <div class="report-grid">
@@ -86,17 +102,23 @@
         <!-- LEADS -->
         <section class="view" id="view-leads" data-view-panel="leads" aria-labelledby="h-leads" hidden>
           <div class="view-head">
-            <div>
-              <h1 id="h-leads" data-i18n="leads.title">العملاء المحتملين</h1>
+            <div class="view-head__text">
+              <p class="eyebrow" data-i18n="leads.eyebrow">من نموذج الطلب</p>
+              <h1 id="h-leads"><span data-i18n="leads.title1">العملاء</span> <em data-i18n="leads.title2">المحتملين</em></h1>
               <p class="view-sub" id="leadsCount"></p>
             </div>
+            <div class="view-head__end">
+              <span class="src" data-src-for="briefs"></span>
+            </div>
           </div>
+          <p class="note" id="leadsNote" hidden></p>
           <div class="toolbar">
-            <label class="field">
+            <label class="field field--search">
               <span class="sr-only" data-i18n="leads.search">ابحث</span>
-              <input type="search" id="leadSearch" autocomplete="off" data-i18n-ph="leads.searchPh" placeholder="ابحث بالاسم أو الخطوة التالية">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>
+              <input type="search" id="leadSearch" autocomplete="off" data-i18n-ph="leads.searchPh" placeholder="ابحث بالاسم أو المشروع أو الخدمة">
             </label>
-            <label class="field">
+            <label class="field" id="leadFilterWrap">
               <span class="field-label" data-i18n="leads.filter">الحالة</span>
               <select id="leadFilter"></select>
             </label>
@@ -107,8 +129,8 @@
               <span class="sr-only" data-i18n="leads.newStatus">الحالة الجديدة</span>
               <select id="bulkStatus"></select>
             </label>
-            <button class="btn btn-primary" id="bulkApply" type="button" data-i18n="leads.assign">عيّن الحالة</button>
-            <button class="btn btn-ghost" id="bulkClear" type="button" data-i18n="leads.clearSel">ألغِ التحديد</button>
+            <button class="btn btn--small" id="bulkApply" type="button" data-i18n="leads.assign">عيّن الحالة</button>
+            <button class="btn-quiet" id="bulkClear" type="button" data-i18n="leads.clearSel">ألغِ التحديد</button>
           </div>
           <div class="table-wrap">
             <table class="table" id="leadTable">
@@ -122,13 +144,17 @@
         <!-- PIPELINE -->
         <section class="view" id="view-pipeline" data-view-panel="pipeline" aria-labelledby="h-pipeline" hidden>
           <div class="view-head">
-            <div>
-              <h1 id="h-pipeline" data-i18n="pipe.title">الصفقات</h1>
+            <div class="view-head__text">
+              <p class="eyebrow" data-i18n="pipe.eyebrow">من أول رسالة إلى الدفع</p>
+              <h1 id="h-pipeline"><em data-i18n="pipe.title">الصفقات</em></h1>
               <p class="view-sub" id="pipeSum"></p>
             </div>
-            <div class="seg" role="group" data-i18n-aria="pipe.viewMode" aria-label="طريقة العرض">
-              <button type="button" class="seg-btn" data-mode="board" data-i18n="pipe.board">لوحة</button>
-              <button type="button" class="seg-btn" data-mode="list" data-i18n="pipe.list">قائمة</button>
+            <div class="view-head__end">
+              <span class="src" data-src-for="deals"></span>
+              <div class="seg" role="group" data-i18n-aria="pipe.viewMode" aria-label="طريقة العرض">
+                <button type="button" class="seg-btn" data-mode="board" data-i18n="pipe.board">لوحة</button>
+                <button type="button" class="seg-btn" data-mode="list" data-i18n="pipe.list">قائمة</button>
+              </div>
             </div>
           </div>
           <p class="hint" id="pipeHint" data-i18n="pipe.hint">اسحب البطاقة بين الأعمدة، أو ركّز على مقبضها واضغط مسافة ثم الأسهم ثم مسافة.</p>
@@ -139,9 +165,13 @@
         <!-- PRODUCTS -->
         <section class="view" id="view-products" data-view-panel="products" aria-labelledby="h-products" hidden>
           <div class="view-head">
-            <div>
-              <h1 id="h-products" data-i18n="prod.title">المنتجات</h1>
+            <div class="view-head__text">
+              <p class="eyebrow" data-i18n="prod.eyebrow">منتجاتنا</p>
+              <h1 id="h-products"><em data-i18n="prod.title">المنتجات</em></h1>
               <p class="view-sub" data-i18n="prod.sub">منتجات صاغ الخاصة</p>
+            </div>
+            <div class="view-head__end">
+              <span class="src" data-src-for="hafiztha"></span>
             </div>
           </div>
           <article class="card product" id="productCard"></article>
@@ -165,10 +195,11 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden>
     <span id="toastMsg"></span>
-    <button type="button" class="btn btn-small" id="toastUndo" data-i18n="undo">تراجع</button>
+    <button type="button" class="btn btn--small" id="toastUndo" data-i18n="undo">تراجع</button>
   </div>
   <div class="sr-only" id="announcer" aria-live="assertive"></div>
 
-  <script src="dashboard.js"></script>
+  <script src="/admin/dashboard/data.js"></script>
+  <script src="/admin/dashboard/dashboard.js"></script>
 </body>
 </html>
