@@ -6,3 +6,7 @@ node_modules/
 
 # Client briefs and concepts (personal data, card SAG-29): stay on this PC
 clients/
+
+# Local secrets for `npx wrangler dev` (dashboard, card SAG-125) and wrangler's local state
+.dev.vars*
+.wrangler/
