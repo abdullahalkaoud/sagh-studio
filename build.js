@@ -473,6 +473,13 @@ copy("fonts", "fonts");
 copy("assets", "assets");
 console.log("copied styles.css, main.js, consent.js, admin/, fonts/, assets/");
 
+// «صفحتي» two-week test pages (card SAG-120): src/p/<slug>/index.html → /p/<slug>/ (noindex header added by worker.js;
+// made with innovation/studies/link-page/test/make_page.py --site). Not in the sitemap.
+if (fs.existsSync(path.join(root, "src/p"))) {
+  copy("src/p", "p");
+  console.log("copied src/p/ -> dist/p/");
+}
+
 // Product waitlist pages (cards SAG-48, SAG-49): static, no GTM, no cookies; the form posts to the waitlist Apps Script.
 copy("src/hafiztha", "hafiztha");
 console.log("copied src/hafiztha/ -> dist/hafiztha/");
@@ -552,6 +559,8 @@ ${urls}
   fs.writeFileSync(path.join(dist, "robots.txt"), `User-agent: *
 Allow: /
 Disallow: /admin/
+Disallow: /p/
+Disallow: /go/
 
 Sitemap: ${abs("/sitemap.xml")}
 `);

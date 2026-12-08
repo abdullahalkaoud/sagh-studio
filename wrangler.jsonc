@@ -8,8 +8,20 @@
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    // only the login endpoints go through worker.js; everything else is served straight from dist/
-    "run_worker_first": ["/api/*"]
+    // login endpoints and the «صفحتي» test (SAG-120: /p/* pages, /go/* click counter) go through worker.js;
+    // everything else is served straight from dist/
+    "run_worker_first": ["/api/*", "/p/*", "/go/*"]
   },
+  // Click counter for the «صفحتي» test (SAG-120). Optional: without it /go/* still redirects but counts nothing.
+  // Abdullah enables it once (docs/test-pages-counter-ar.md): `npx wrangler d1 create sagh-clicks`, paste the
+  // database_id below, remove the // in front of the 7 lines, then apply migrations-clicks/0001_clicks.sql.
+  // "d1_databases": [
+  //   {
+  //     "binding": "CLICKS",
+  //     "database_name": "sagh-clicks",
+  //     "database_id": "PASTE-ID-HERE",
+  //     "migrations_dir": "migrations-clicks"
+  //   }
+  // ],
   "observability": { "enabled": true }
 }
