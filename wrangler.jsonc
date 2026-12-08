@@ -3,13 +3,14 @@
   "name": "sagh",
   "main": "worker.js",
   "compatibility_date": "2025-10-01",
-  // GITHUB_CLIENT_ID / GITHUB_CLIENT_SECRET are set in the dashboard (as Secrets); don't let deploys drop them
+  // GITHUB_CLIENT_ID / GITHUB_CLIENT_SECRET (and for /admin/dashboard: DASH_SESSION_SECRET, DASH_ALLOWED_USERS,
+  // BRIEF_READ_URL, BRIEF_READ_TOKEN) are set in the dashboard (as Secrets); don't let deploys drop them
   "keep_vars": true,
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    // only the login endpoints go through worker.js; everything else is served straight from dist/
-    "run_worker_first": ["/api/*"]
+    // the login endpoints and the dashboard (session check) go through worker.js; everything else is served straight from dist/
+    "run_worker_first": ["/api/*", "/admin/dashboard*"]
   },
   "observability": { "enabled": true }
 }
