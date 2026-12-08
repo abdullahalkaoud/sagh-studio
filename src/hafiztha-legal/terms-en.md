@@ -1,6 +1,6 @@
 # Hafiztha terms of use
 
-Last updated: 3 December 2026
+Last updated: 8 December 2026
 
 The Arabic version is the governing text; this is a translation.
 
@@ -52,11 +52,12 @@ The app keeps the link and your own words. A save opens in its original app or s
 - **The subscription is tied to the Hafiztha account** you bought it from, and works on your devices signed in to that account. Use "Restore my subscription" if you change phones.
 
 ## 6. Your content
-- Your notes, tags and types are yours.
+- Your titles, notes, tags and types are yours.
 - You give Sagh a limited permission to store, process and show them to you, only to run the app. It ends when you delete the content or the account.
 - We do not use your content for advertising or to train AI models.
 - You are responsible for what you write and save, and for having the right to it.
 - The cover you choose is your responsibility; do not use a picture you have no right to.
+- A title you accept for a save, even one we suggested from the page or from text that came with a share, becomes your content and your responsibility.
 
 ## 7. Sharing lists
 - Sharing lists with a link is a Hafiztha Plus feature. Anyone with the link can see, without signing in: the list's name, the cover emoji, the links in it, each link's type, and the place name you wrote with a button that opens it in Google Maps. They do not see your notes, your tags, your name or your email.

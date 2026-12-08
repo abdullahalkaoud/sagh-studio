@@ -1,6 +1,6 @@
 # Hafiztha privacy policy
 
-Last updated: 3 December 2026
+Last updated: 8 December 2026
 
 Hafiztha (حفظتها) is an app where you keep your links, notes and places. This page tells you what we collect, why, where it is stored, when it is deleted, and how you control it. The Arabic version is the governing text; this is a translation.
 
@@ -22,15 +22,15 @@ We have not appointed a data protection officer; the owner answers privacy reque
 
 **Your saves**
 - The link you save, and the app or site it came from (read from the link itself).
-- The type you choose or add, your note, your tags, the cover emoji if you chose one, and the "favourite", "archived" and "visited" marks.
+- The type you choose or add, the save's title if you wrote or accepted it, your note, your tags, the cover emoji if you chose one, and the "favourite", "archived" and "visited" marks.
 - Your lists: each list's name and the saves in it.
 - The dates of saving and editing, and the last time you opened the save (for the "old, not revisited" filter).
 
-We do not download the clip, and we do not store its picture, title, description or author. Our server does not open the link or read the post.
-When you share a post to Hafiztha from another app, we take the link only and drop any text that comes with it.
+We do not download the clip, and we do not store its picture, description or author, nor its title unless you accept it as your save's title. Our server does not open the link or read the post.
+When you share a post to Hafiztha from another app, we take the link. The text that app sends with it is shown to you on your phone as a suggested title, with links and @handles removed. It is kept only if you accept or edit it; otherwise it is discarded and never reaches our server.
 
-**Preview pictures and covers**
-- When you save a link from YouTube or a public website, your phone asks the source directly for the preview picture and shows it to you, so the source receives your IP address just as it does when you open the link. The picture stays on your phone temporarily (30 days at most) and never reaches our server. You can turn pictures off in settings.
+**Previews (picture and title) and covers**
+- When you save a link from YouTube or a public website, your phone asks the source directly for the preview picture and the page title and shows them to you, so the source receives your IP address just as it does when you open the link. The picture and title stay on your phone temporarily (30 days at most) and do not reach our server, except the title if you accept it for your save. You can turn previews off in settings.
 - For links from TikTok, Instagram, Snapchat, X, Facebook, Threads, LinkedIn, Pinterest, Reddit and Telegram we ask for nothing.
 - If you choose a cover for a save: the emoji is stored with the save; a photo you pick from your own photos stays on your phone and is not uploaded to our server. It may be included in your phone's own backup with Apple or Google, like the rest of the app's data.
 
@@ -48,7 +48,7 @@ When you share a post to Hafiztha from another app, we take the link only and dr
 - At purchase we send the store an internal number for your Hafiztha account (not your email), so the purchase is linked to your account.
 
 **Shared lists and reports**
-- If you share a list with a link, its name, cover emoji, links, each link's type and the place name you wrote become available to anyone with the link. Your notes, tags, name and email do not appear. We record the time you agreed to share and the version of the text you agreed to.
+- If you share a list with a link, its name, cover emoji, links, each link's type and the place name you wrote become available to anyone with the link. Your saves' titles, notes, tags, name and email do not appear. We record the time you agreed to share and the version of the text you agreed to.
 - The list page has no cookies or tracking tools, and we do not log the IP address of people who open it.
 - If someone reports a list: we keep the reason and details of the report, the reporter's email if they gave one, and a hash of the report's source (not the IP address itself) so a repeated report is not counted twice. We do not tell the list's owner who reported.
 - If your account is stopped from sharing and you ask for the block to be lifted: we keep your request, your message if you wrote one, and our decision.
@@ -90,7 +90,7 @@ Oracle hosts the server and sends email on our behalf and does not use your data
 - **Apple and Google (sign-in):** if you choose to sign in with them, they verify you and give us the result.
 - **Apple and Google Play (subscription):** purchase and billing are with them. Our server asks the store for your subscription status, and the store notifies us of renewal, cancellation or refund.
 - **Google (map and place search):** as in section 2. Google keeps and uses what it receives under its privacy policy: https://policies.google.com/privacy
-- **YouTube and public websites:** the preview picture request, as in section 2.
+- **YouTube and public websites:** the preview picture and title request, as in section 2.
 
 **Support mailbox:** your messages to support@sagh.co, and reports and unblock requests, are kept with our email provider, Google.
 
@@ -102,7 +102,7 @@ If the app is transferred to another party (sale or merger), we will tell you be
 
 ## 6. How long we keep it
 - **Your account and saves:** as long as your account exists.
-- **A save you delete:** its content (link, note, tags) is erased from the database; its number and deletion date remain, with no content, so your devices stay in sync, until you delete your account.
+- **A save you delete:** its content (link, title, note, tags) is erased from the database; its number and deletion date remain, with no content, so your devices stay in sync, until you delete your account.
 - **Shared lists:** if your subscription ends the link is disabled and works again when you renew. The link stops at once and for good when you stop sharing; we keep a record of the stopped link, without the list's content, until you delete your account, so it cannot work again.
 - **Reports:** we delete the reporter's email 90 days after our decision on the report, and delete the report record 12 months after the decision. A report that has not been decided is deleted in full 365 days after we receive it.
 - **Unblock requests:** as long as your account exists.
@@ -110,15 +110,15 @@ If the app is transferred to another party (sale or merger), we will tell you be
 - **After you delete your account:** sign-in stops at once; your data (including subscription data) is removed from the database within 7 days at most (usually within an hour) and from backups within 30 days at most.
 - **Backups:** kept 7 to 14 days, then erased automatically.
 - **Sign-in code:** 10 minutes. **Session:** 90 days from last use. **IP hash:** two days.
-- **On your phone:** preview pictures 30 days, place coordinates less than 30 days; erased on sign-out.
+- **On your phone:** preview pictures and titles 30 days, place coordinates less than 30 days; erased on sign-out.
 - **Deletion log:** we keep only the date deletion was requested and the date it was done, with no email and nothing that identifies you.
 
 ## 7. Your rights and how to use them
 - **Know and access:** your saves are visible to you in the app. A locked save (over the free plan's limit) appears as a locked item without its details; its full details are in the export file.
 - **Correct:** edit any open save in the app.
 - **Delete:** any save, open, locked or archived, in the app. Or your whole account from "Account" → "Delete my account and all my data".
-- **A copy of your data:** from "Account" → "Export your saves": an Excel file made on your phone with all your saves, open, locked and archived, with their links, notes, tags, places and dates. For the rest of your data, such as your lists' names, ask us.
-- **Withdraw consent:** by deleting your account, by stopping the sharing of a list, and by turning preview pictures off in settings.
+- **A copy of your data:** from "Account" → "Export your saves": an Excel file made on your phone with all your saves, open, locked and archived, with their links, the titles you accepted, notes, tags, places and dates. For the rest of your data, such as your lists' names, ask us.
+- **Withdraw consent:** by deleting your account, by stopping the sharing of a list, and by turning previews off in settings.
 
 For any request, email support@sagh.co. We reply within 30 days; if we need more time we will tell you why before then. We may ask you to confirm that you own the account.
 
@@ -149,6 +149,7 @@ If we change this policy we update the date above and record the change here. If
 - 1 December 2026: added the Hafiztha Plus subscription, the map and place search from Google, and the account deletion page.
 - 3 December 2026: clarified what the Google Maps library sends to Google by itself (device type, crash and performance data, map movement, and an identifier specific to the library).
 - 3 December 2026: added lists, sharing them with a link and reports about them, the archive limit, and exporting saves as an Excel file.
+- 8 December 2026: added the preview title (requested by your phone from the source with the picture), the save title you write or accept, and the suggested title from text that comes with a share.
 
 ## 13. Contact
 Sagh (مؤسسة صاغ الابتكارية) · Riyadh · support@sagh.co · sagh.co/hafiztha
