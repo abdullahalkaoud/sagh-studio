@@ -74,7 +74,7 @@
     "thanks_next": "What happens next:",
     "thanks_steps": [
       "A WhatsApp message with your answers just opened. Send it to us as it is.",
-      "We read your brief and reply on WhatsApp within 2 working days. If we need more detail, we ask a few questions or set up a short call.",
+      "We read your brief and reply on WhatsApp within 48 hours. If we need more detail, we ask a few questions or set up a short call.",
       "We send a written quote with scope and timeline, valid for 14 days."
     ],
     "thanks_cap": "We take on one project at a time so it gets our full attention. If we're booked, we'll tell you the earliest date we can start.",
@@ -84,7 +84,8 @@
     "fallback_on": "on WhatsApp",
     "copy": "Copy the summary",
     "retry": "Open WhatsApp again",
-    "intro_small_sheet": "Anything not marked \"Required\" can be skipped. At the end, your answers are saved with us and WhatsApp opens with the same answers in a message for you to send."
+    "intro_small_sheet": "Anything not marked \"Required\" can be skipped. At the end, your answers are saved with us and WhatsApp opens with the same answers in a message for you to send.",
+    "prefill_ai": "Full app / website: "
   },
   "msg": {
     "single": "Pick one of the options to continue.",
@@ -113,6 +114,16 @@
     "agreed": "Agreed",
     "flag_naming": "Wants help with naming: extra service, priced separately.",
     "flag_sell": "Asked for selling products or payment on the site: a store may fit better.",
+    "flag_package": "Requested from the packages section: {p} package",
+    "packages": {
+      "identity": "Logo & identity",
+      "mvp-quick": "Prototype (MVP)",
+      "mvp-advanced": "Scalable MVP",
+      "ai-automation": "Full app / website",
+      "logo": "Logo",
+      "landing": "Landing page",
+      "website": "Company website"
+    },
     "consent_line": "Agreed to the consent text (version {v}) at sagh.co/en/brief",
     "consent_none": "Consent: —",
     "source": "Source"

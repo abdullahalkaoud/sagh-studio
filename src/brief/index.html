@@ -23,6 +23,13 @@
   WhatsApp never waits for it.
   Test/screenshot hooks (URL hash):  #step=0..6  &demo=1 (fictional client)  &svc=app,identity  &err=1  &still=1
   Query: ?ref=<source>  (added to the message, e.g. ?ref=ig)
+         ?service=<id>  preselects answers (still starts at the intro; hash hooks override it):
+           any services option (identity, website, store, app, uiux, social, other); unknown values are ignored.
+         ?package=<id>  the homepage package card it came from (adds a "from the packages section" flag line,
+           which also lands in the Sheet "flags" field): identity|mvp-quick|mvp-advanced|ai-automation
+           (ai-automation also prefills the "other" description with T.ui.prefill_ai).
+           Older links ?service=logo|identity|landing|website still work as packages.
+           Combines with ref: /brief?service=app&package=mvp-quick&ref=ig
 -->
 <style>
 @font-face { font-family: "Bricolage Grotesque"; src: url("/fonts/bricolage-grotesque.woff2") format("woff2"); font-weight: 200 800; font-stretch: 75% 100%; font-display: swap; }
@@ -490,6 +497,7 @@ var sheetUsed = !!SHEET_ENDPOINT;
 var form = document.getElementById("form");
 var params = parseHash();
 var ref = (new URLSearchParams(location.search)).get("ref") || "";
+var pkg = "";            // package id from ?package= (or an old ?service=logo|identity|landing|website), shown as a flag line
 
 function has(arr, v) { return Array.isArray(arr) && arr.indexOf(v) !== -1; }
 function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]; }); }
@@ -667,6 +675,7 @@ function flagsList() {
   var flags = [];
   if (has(A.services, "identity") && A.id_name === "naming") flags.push(T.wa.flag_naming);
   if (has(A.services, "website") && has(A.web_features, "sell")) flags.push(T.wa.flag_sell);
+  if (pkg) flags.push(T.wa.flag_package.replace("{p}", T.wa.packages[pkg] || pkg));
   return flags;
 }
 function summaryModel(cap) {
@@ -907,6 +916,28 @@ var DEMO = {
 Object.keys(T.demo).forEach(function (k) { DEMO[k] = T.demo[k]; });
 
 /* ===================== boot ===================== */
+/* ?service=… preselects answers (applied before the hash hooks, which win where they overlap) */
+(function () {
+  var PACKAGES = {
+    identity:        { services: ["identity"], id_deliverables: ["system"] },
+    "mvp-quick":     { services: ["app"] },
+    "mvp-advanced":  { services: ["app"] },
+    "ai-automation": { services: ["other"], other_desc: T.ui.prefill_ai },
+    // older package links (before 2026-12-08), kept so shared links still preselect
+    logo:            { services: ["identity"], id_deliverables: ["logo"] },
+    landing:         { services: ["website"],  web_pages: "one" },
+    website:         { services: ["website"],  web_pages: "upto5" }
+  };
+  var qs = new URLSearchParams(location.search);
+  var s = qs.get("service") || "", p = qs.get("package") || s;
+  var own = function (k) { return Object.prototype.hasOwnProperty.call(PACKAGES, k); };
+  if (own(p)) {
+    pkg = p;
+    Object.keys(PACKAGES[p]).forEach(function (k) { var v = PACKAGES[p][k]; A[k] = Array.isArray(v) ? v.slice() : v; });
+  } else if (Q.services.opts.some(function (o) { return o[0] === s; })) {
+    A.services = [s];
+  }
+})();
 if (params.demo === "1") {
   Object.keys(DEMO).forEach(function (k) { A[k] = Array.isArray(DEMO[k]) ? DEMO[k].slice() : DEMO[k]; });
   if (!ref) ref = "wa";

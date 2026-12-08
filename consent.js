@@ -12,7 +12,7 @@
  * Wording: legal/privacy/cookie-banner.md (Legal). If the text or the tools change, raise "consent_version"
  * in src/gtm.json so visitors are asked again.
  *
- * Events (all carry lang "ar" | "en" and page_type "home" | "brief" | "privacy"):
+ * Events (all carry lang "ar" | "en" and page_type "home" | "brief" | "privacy" | "case_study"):
  *   whatsapp_click  wa_source: fab | phone_pill | contact_form | brief_retry | link
  *   cta_click       cta_name: the element's data-cta value (e.g. nav_contact, project_app_store)
  *   brief_start     first move from the brief's intro to question 1
@@ -27,19 +27,19 @@
   var KEY = "sagh_consent";          // localStorage: {"v":<consent_version>,"choice":"granted"|"denied","at":"<ISO date>"}
   var doc = document, html = doc.documentElement;
   var lang = html.lang === "en" ? "en" : "ar";
-  var pageType = /\/brief\/?$/.test(location.pathname) ? "brief" : /\/privacy\/?$/.test(location.pathname) ? "privacy" : "home";
+  var pageType = /\/brief\/?$/.test(location.pathname) ? "brief" : /\/privacy\/?$/.test(location.pathname) ? "privacy" : /\/work\//.test(location.pathname) ? "case_study" : "home";
   var cfg = window.SAGH_GTM || null;  // set by the <head> snippet; null when GTM is off in src/gtm.json
 
   var T = {
     ar: {
       label: "موافقة الكوكيز",
       text: "نستخدم كوكيز Google Analytics عشان نعرف كيف يُستخدم الموقع ونحسّنه، وبياناتها تُعالج خارج المملكة. ما تشتغل إلا إذا وافقت.",
-      privacy: "سياسة الخصوصية", accept: "أوافق", reject: "أرفض", settings: "إعدادات الكوكيز",
+      privacy: "سياسة الخصوصية", accept: "أوافق", reject: "أرفض", settings: "إعدادات الكوكيز", more: "التفاصيل",
     },
     en: {
       label: "Cookie consent",
       text: "We use Google Analytics cookies to see how the site is used and improve it. The data is processed outside Saudi Arabia. They only run if you accept.",
-      privacy: "Privacy policy", accept: "Accept", reject: "Decline", settings: "Cookie settings",
+      privacy: "Privacy policy", accept: "Accept", reject: "Decline", settings: "Cookie settings", more: "Details",
     },
   }[lang];
 
@@ -123,7 +123,16 @@
     "html.has-ck body{padding-bottom:var(--ck-h,0px)}" +
     "html.has-ck .fab{bottom:calc(max(20px,env(safe-area-inset-bottom)) + var(--ck-h,0px))}" +
     "html.has-ck .actions{bottom:var(--ck-h,0px)}" +
-    "@media (max-width:560px){.ck{padding-inline:8px}.ck__box,[dir=rtl] .ck__box{gap:8px;padding:10px 12px 13px;border-radius:18px}.ck__text{flex-basis:100%;font-size:12.5px;line-height:1.5}.ck__btns{flex:1 1 100%}.ck__btn{min-height:42px}}" +
+    ".ck__more{display:none}" +
+    /* phones (card SAG-119): a compact bar, about 1/8 of the screen. Legal's full text stays in the bar, clamped to
+       two lines; «التفاصيل» opens it in place (with the privacy link). The two choices stay visible, same size and weight. */
+    "@media (max-width:560px){.ck{padding-inline:8px;padding-bottom:max(8px,env(safe-area-inset-bottom))}.ck__box,[dir=rtl] .ck__box{gap:6px 10px;padding:9px 12px 11px;border-radius:16px}" +
+    ".ck__text{flex-basis:100%;font-size:12.5px;line-height:1.5;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}" +
+    ".ck.is-open .ck__text{display:block;-webkit-line-clamp:none;overflow:visible}" +
+    ".ck__btns{flex:1 1 100%;align-items:center;gap:8px}" +
+    ".ck__more{display:inline;margin-inline-end:auto;padding:6px 0;border:0;background:none;color:#4f6200;font:600 13px/1.2 var(--font-body,system-ui,sans-serif);text-decoration:underline;text-underline-offset:3px;cursor:pointer}" +
+    ".ck.is-open .ck__more{display:none}" +
+    ".ck__btn{flex:0 0 auto;min-width:78px;min-height:38px;padding:0 16px;font-size:14px}}" +
     "@media (prefers-reduced-motion:reduce){.ck__btn{transition:none}.ck__btn:hover,.ck__btn:active{transform:none}}" +
     "@media print{.ck,.ck-open{display:none}}";
   var style = doc.createElement("style");
@@ -145,6 +154,12 @@
     b.addEventListener("click", function () { save(choice); apply(choice); close(true); });
     btns.appendChild(b); return b;
   }
+  // phones only (CSS): shows the rest of the clamped text
+  var more = doc.createElement("button");
+  more.type = "button"; more.className = "ck__more"; more.textContent = T.more;
+  more.setAttribute("aria-controls", "ck-text"); more.setAttribute("aria-expanded", "false");
+  more.addEventListener("click", function () { bar.classList.add("is-open"); more.setAttribute("aria-expanded", "true"); a.focus(); measure(); });
+  btns.appendChild(more);
   var acceptBtn = button(T.accept, "granted");
   button(T.reject, "denied");
   box.appendChild(p); box.appendChild(btns); bar.appendChild(box);
@@ -153,6 +168,7 @@
   function measure() { html.style.setProperty("--ck-h", bar.hidden ? "0px" : Math.ceil(bar.getBoundingClientRect().height) + "px"); }
   function open(from) {
     opener = from || null;
+    bar.classList.remove("is-open"); more.setAttribute("aria-expanded", "false");
     bar.hidden = false; html.classList.add("has-ck"); measure();
     if (from) acceptBtn.focus();   // reopened by the visitor: move focus to the choices
   }

@@ -74,6 +74,10 @@ collections:
       - name: scroll_hint
         label: تلميح التمرير أسفل الشاشة
         widget: string
+      - name: reply
+        label: وعد الرد (تحت زر ابدأ مشروعك)
+        widget: string
+        hint: 'مثل: نرد عليك خلال يومين عمل'
     - name: services
       label: الخدمات (تظهر مع لفّ المكعب)
       widget: object
@@ -166,6 +170,28 @@ collections:
         label: وسم «مغلق»
         widget: string
         hint: يظهر على المشاريع التي حالتها «مغلق»
+      - name: case_study
+        label: نص رابط دراسة الحالة
+        widget: string
+        hint: 'مثل: اقرأ دراسة الحالة'
+    - &pkgsec
+      name: packages
+      label: قسم الباقات (العناوين والنصوص)
+      widget: object
+      collapsed: true
+      hint: الباقات نفسها (الأسعار والمميزات) في «الباقات» بالقائمة الجانبية
+      fields:
+      - {name: eyebrow, label: السطر الصغير فوق العنوان, widget: string}
+      - {name: title, label: العنوان, widget: string}
+      - {name: sub, label: الوصف تحت العنوان, widget: text}
+      - {name: from, label: "كلمة «يبدأ من»", widget: string}
+      - {name: currency, label: العملة, widget: string, hint: 'مثل: ريال أو SAR'}
+      - {name: cta, label: زر الباقة, widget: string, hint: 'مثل: اطلب الباقة. يفتح الاستبيان والباقة مختارة'}
+      - {name: booking, label: ملاحظة الحجز تحت الباقات, widget: text}
+      - {name: care_period, label: "كلمة «شهريًا» بعد سعر الصيانة", widget: string}
+      - {name: care_cta, label: رابط السؤال عن الصيانة, widget: string}
+      - {name: care_wa, label: رسالة واتساب للسؤال عن الصيانة, widget: string}
+      - {name: footnote, label: الحاشية (الضريبة وصلاحية العرض), widget: text}
     - name: statement
       label: العبارة الكبيرة
       widget: object
@@ -273,6 +299,9 @@ collections:
         widget: string
       - name: hint
         label: التلميح تحت الخانة
+        widget: string
+      - name: reply
+        label: وعد الرد (تحت النموذج)
         widget: string
       - name: error_empty
         label: رسالة إذا أرسل بدون فكرة
@@ -354,6 +383,10 @@ collections:
       - name: scroll_hint
         label: تلميح التمرير أسفل الشاشة
         widget: string
+      - name: reply
+        label: وعد الرد (تحت زر ابدأ مشروعك)
+        widget: string
+        hint: 'مثل: نرد عليك خلال يومين عمل'
     - name: services
       label: الخدمات (تظهر مع لفّ المكعب)
       widget: object
@@ -420,6 +453,7 @@ collections:
           label: الوصف
           widget: text
     - *id001
+    - *pkgsec
     - name: statement
       label: العبارة الكبيرة
       widget: object
@@ -527,6 +561,9 @@ collections:
         widget: string
       - name: hint
         label: التلميح تحت الخانة
+        widget: string
+      - name: reply
+        label: وعد الرد (تحت النموذج)
         widget: string
       - name: error_empty
         label: رسالة إذا أرسل بدون فكرة
@@ -628,3 +665,117 @@ collections:
         widget: color
         hint: 'يظهر حول الشعار. بصيغة مثل #502985'
         required: false
+      - name: case_study
+        label: دراسة الحالة (اختياري)
+        widget: string
+        required: false
+        hint: 'اسم صفحة دراسة الحالة، مثل brain-memo. يظهر رابط «اقرأ دراسة الحالة» ويفتح /work/brain-memo'
+  - name: packages
+    label: الباقات
+    file: content/packages.json
+    fields:
+    - name: items
+      label: الباقات
+      label_singular: باقة
+      widget: list
+      summary: '{{fields.name_ar}} — {{fields.price}}'
+      hint: 'اسحب لتغيير الترتيب. زر «اطلب الباقة» يفتح الاستبيان والباقة مختارة حسب «نوع الباقة». إذا حذفت كلها يختفي القسم.'
+      fields:
+      - name: id
+        label: نوع الباقة (للاستبيان)
+        widget: select
+        hint: 'يحدد الخدمة المختارة في الاستبيان: الهوية → هوية، الـMVP → تطبيق، AI → أخرى'
+        options:
+        - {label: الشعار والهوية, value: identity}
+        - {label: MVP سريع, value: mvp-quick}
+        - {label: MVP متقدم, value: mvp-advanced}
+        - {label: AI / Automation MVP, value: ai-automation}
+      - {name: badge_ar, label: شارة فوق الباقة (عربي), widget: string, required: false, hint: 'مثل: باقة البداية. اتركها فاضية بدون شارة'}
+      - {name: badge_en, label: شارة فوق الباقة (English), widget: string, required: false}
+      - {name: name_ar, label: اسم الباقة (عربي), widget: string}
+      - {name: name_en, label: اسم الباقة (English), widget: string}
+      - {name: price_from, label: "يظهر «يبدأ من» قبل السعر", widget: boolean, default: false, required: false}
+      - {name: price, label: السعر (ريال), widget: number, value_type: int, min: 1}
+      - {name: best_for_ar, label: تناسب مين (عربي), widget: text}
+      - {name: best_for_en, label: تناسب مين (English), widget: text}
+      - {name: bullets_ar, label: المميزات (عربي), widget: list, field: {name: item, label: ميزة, widget: string}}
+      - {name: bullets_en, label: المميزات (English), widget: list, field: {name: item, label: ميزة, widget: string}}
+      - {name: duration_ar, label: مدة التنفيذ (عربي), widget: string}
+      - {name: duration_en, label: مدة التنفيذ (English), widget: string}
+      - {name: note_ar, label: ملاحظة صغيرة (عربي), widget: string, required: false}
+      - {name: note_en, label: ملاحظة صغيرة (English), widget: string, required: false}
+    - name: care
+      label: باقة الصيانة
+      widget: object
+      collapsed: true
+      fields:
+      - {name: price, label: السعر الشهري (ريال), widget: number, value_type: int, min: 1}
+      - {name: title_ar, label: الاسم (عربي), widget: string}
+      - {name: title_en, label: الاسم (English), widget: string}
+      - {name: line_ar, label: الوصف (عربي), widget: string}
+      - {name: line_en, label: الوصف (English), widget: string}
+      - {name: bullets_ar, label: المميزات (عربي), widget: list, field: {name: item, label: ميزة, widget: string}}
+      - {name: bullets_en, label: المميزات (English), widget: list, field: {name: item, label: ميزة, widget: string}}
+  - name: work_brain_memo
+    label: دراسة حالة — برين ميمو
+    file: content/work/brain-memo.json
+    fields:
+    - {name: slug, label: الرابط, widget: hidden}
+    - {name: image, label: الصورة, widget: image}
+    - {name: image_bg, label: لون خلفية الصورة, widget: color, required: false}
+    - {name: year, label: السنة, widget: string, required: false}
+    - {name: app_url, label: رابط التطبيق (زر «جرّب»), widget: string}
+    - name: ar
+      label: العربي
+      widget: object
+      collapsed: true
+      fields:
+      - {name: seo_title, label: عنوان الصفحة في البحث, widget: string}
+      - {name: seo_description, label: وصف الصفحة في البحث, widget: text}
+      - {name: eyebrow, label: السطر الصغير فوق العنوان, widget: string}
+      - {name: title, label: العنوان, widget: string}
+      - {name: summary, label: الملخص, widget: text}
+      - {name: meta_line, label: سطر المعلومات, widget: string}
+      - {name: image_alt, label: وصف الصورة, widget: string}
+      - name: sections
+        label: الأقسام
+        label_singular: قسم
+        widget: list
+        summary: '{{fields.heading}}'
+        fields:
+        - {name: heading, label: العنوان, widget: string}
+        - {name: lines, label: الفقرات, widget: list, required: false, field: {name: line, label: فقرة, widget: text}}
+        - {name: items, label: نقاط, widget: list, required: false, field: {name: item, label: نقطة, widget: string}}
+        - {name: note, label: ملاحظة بخلفية, widget: text, required: false}
+      - {name: cta_title, label: عنوان الدعوة في الأسفل, widget: string}
+      - {name: cta_button, label: زر الاستبيان, widget: string}
+      - {name: cta_secondary, label: زر تجربة التطبيق, widget: string}
+      - {name: cta_sub, label: وعد الرد, widget: string}
+      - {name: back, label: رابط الرجوع للأعمال, widget: string}
+    - name: en
+      label: English
+      widget: object
+      collapsed: true
+      fields:
+      - {name: seo_title, label: عنوان الصفحة في البحث, widget: string}
+      - {name: seo_description, label: وصف الصفحة في البحث, widget: text}
+      - {name: eyebrow, label: السطر الصغير فوق العنوان, widget: string}
+      - {name: title, label: العنوان, widget: string}
+      - {name: summary, label: الملخص, widget: text}
+      - {name: meta_line, label: سطر المعلومات, widget: string}
+      - {name: image_alt, label: وصف الصورة, widget: string}
+      - name: sections
+        label: الأقسام
+        label_singular: قسم
+        widget: list
+        summary: '{{fields.heading}}'
+        fields:
+        - {name: heading, label: العنوان, widget: string}
+        - {name: lines, label: الفقرات, widget: list, required: false, field: {name: line, label: فقرة, widget: text}}
+        - {name: items, label: نقاط, widget: list, required: false, field: {name: item, label: نقطة, widget: string}}
+        - {name: note, label: ملاحظة بخلفية, widget: text, required: false}
+      - {name: cta_title, label: عنوان الدعوة في الأسفل, widget: string}
+      - {name: cta_button, label: زر الاستبيان, widget: string}
+      - {name: cta_secondary, label: زر تجربة التطبيق, widget: string}
+      - {name: cta_sub, label: وعد الرد, widget: string}
+      - {name: back, label: رابط الرجوع للأعمال, widget: string}

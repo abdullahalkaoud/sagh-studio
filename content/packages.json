@@ -1,0 +1,143 @@
+{
+  "items": [
+    {
+      "id": "identity",
+      "badge_ar": "باقة البداية",
+      "badge_en": "Starter",
+      "name_ar": "الشعار والهوية",
+      "name_en": "Logo & identity",
+      "price_from": true,
+      "price": 999,
+      "best_for_ar": "لمشروع جديد يبي شعار وهوية واضحة يبدأ فيها من أول يوم",
+      "best_for_en": "For a new project that needs a clear logo and look from day one",
+      "bullets_ar": [
+        "مقترحات للشعار، ونطوّر اللي تختاره مع جولات تعديل",
+        "ألوان وخطوط تناسب مشروعك",
+        "دليل هوية مختصر يوضّح طريقة الاستخدام",
+        "ملفات نهائية PNG وSVG وPDF",
+        "نسخ جاهزة للصورة الشخصية والأيقونة في السوشيال"
+      ],
+      "bullets_en": [
+        "Logo concepts, then we refine your pick over revision rounds",
+        "Colours and fonts that fit your project",
+        "A short identity guide on how to use it",
+        "Final PNG, SVG and PDF files",
+        "Ready-made avatar and icon versions for social"
+      ],
+      "duration_ar": "مدة التسليم: 4–7 أيام",
+      "duration_en": "Delivery: 4–7 days",
+      "note_ar": "",
+      "note_en": ""
+    },
+    {
+      "id": "mvp-quick",
+      "badge_ar": "",
+      "badge_en": "",
+      "name_ar": "نموذج أولي (MVP)",
+      "name_en": "Prototype (MVP)",
+      "price_from": false,
+      "price": 1500,
+      "best_for_ar": "لفكرة تبي تجربها مع أول المستخدمين بأسرع وقت",
+      "best_for_en": "For an idea you want in front of first users, fast",
+      "bullets_ar": [
+        "أول نسخة من فكرتك تقدر تجربها فعليًا",
+        "واجهة أساسية واضحة",
+        "تسجيل دخول",
+        "قاعدة بيانات بسيطة",
+        "مسار عمل واحد (Workflow)",
+        "نسخة جاهزة تعرضها على أول مستخدمين"
+      ],
+      "bullets_en": [
+        "A first version of your idea you can actually try",
+        "A clean basic interface",
+        "Login",
+        "A simple database",
+        "One workflow",
+        "A version ready to show your first users"
+      ],
+      "duration_ar": "مدة التسليم: 5–7 أيام",
+      "duration_en": "Delivery: 5–7 days",
+      "note_ar": "",
+      "note_en": ""
+    },
+    {
+      "id": "mvp-advanced",
+      "badge_ar": "",
+      "badge_en": "",
+      "name_ar": "نموذج (MVP) قابل للتوسع",
+      "name_en": "Scalable MVP",
+      "price_from": false,
+      "price": 2500,
+      "best_for_ar": "لمنتج يحتاج لوحة تحكم وأكثر من نوع مستخدم",
+      "best_for_en": "For a product that needs a dashboard and more than one kind of user",
+      "bullets_ar": [
+        "كل اللي في النموذج الأولي",
+        "لوحة تحكم (Dashboard) كاملة",
+        "صلاحيات للمستخدمين",
+        "أكثر من مسار عمل",
+        "ربط مع خدمة خارجية وحدة",
+        "تحسينات إضافية على تجربة الاستخدام"
+      ],
+      "bullets_en": [
+        "Everything in the Prototype (MVP)",
+        "A full dashboard",
+        "User roles and permissions",
+        "More than one workflow",
+        "One integration with an outside service",
+        "Extra polish on the user experience"
+      ],
+      "duration_ar": "مدة التسليم: 7–10 أيام",
+      "duration_en": "Delivery: 7–10 days",
+      "note_ar": "",
+      "note_en": ""
+    },
+    {
+      "id": "ai-automation",
+      "badge_ar": "",
+      "badge_en": "",
+      "name_ar": "تطبيق / موقع متكامل",
+      "name_en": "Full app / website",
+      "price_from": true,
+      "price": 4000,
+      "best_for_ar": "لفكرة تعتمد على الذكاء الاصطناعي أو تربط أكثر من نظام",
+      "best_for_en": "For an idea built on AI, or one that ties several systems together",
+      "bullets_ar": [
+        "وكلاء ذكاء اصطناعي (AI Agents)",
+        "ربط مع APIs وخدمات خارجية",
+        "أتمتة الشغل المتكرر",
+        "ربط مع واتساب",
+        "مسارات عمل مفصّلة على نشاطك",
+        "منطق أعمال أكثر تعقيدًا"
+      ],
+      "bullets_en": [
+        "AI agents",
+        "API and outside-service integrations",
+        "Automation of repetitive work",
+        "WhatsApp integration",
+        "Workflows shaped around your business",
+        "More complex business logic"
+      ],
+      "duration_ar": "مدة التسليم: حسب النطاق",
+      "duration_en": "Delivery: scoped per project",
+      "note_ar": "",
+      "note_en": ""
+    }
+  ],
+  "care": {
+    "price": 290,
+    "title_ar": "باقة الصيانة",
+    "title_en": "Care plan",
+    "line_ar": "لمواقع ومنتجات صاغ، عشان يبقى مشروعك سليم ومحدّث",
+    "line_en": "For sites and products Sagh built, to keep yours safe and up to date",
+    "bullets_ar": [
+      "فحص وتحديث أمني ونسخة احتياطية شهرية",
+      "تعديلات صغيرة على النصوص والصور، حتى ساعتين شهريًا",
+      "نرد عليك خلال 48 ساعة"
+    ],
+    "bullets_en": [
+      "Monthly security check, updates and backup",
+      "Small text and image edits, up to 2 hours a month",
+      "We reply within 48 hours"
+    ]
+  }
+}

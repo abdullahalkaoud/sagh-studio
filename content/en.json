@@ -22,7 +22,8 @@
       "a website",
       "a mobile app",
       "identity + website"
-    ]
+    ],
+    "reply": "Send your sentence and we reply within 48 hours"
   },
   "nav": {
     "link": "Our Process",
@@ -31,7 +32,7 @@
   },
   "meta": {
     "title": "Sagh — we build Identity, Apps & Websites",
-    "description": "Sagh is a Tech studio that crafts brand identities, mobile apps, and websites in one consistent voice"
+    "description": "Brand identities, websites, apps and first product versions (MVPs) for startups and founders in Saudi Arabia"
   },
   "splash": {
     "skip": "skip"
@@ -59,10 +60,11 @@
   },
   "hero": {
     "eyebrow": " ",
-    "title_1": "We shape ideas",
-    "title_2": "into reality",
-    "text": "Brand identity, websites and mobile apps — in one voice that sounds like you",
-    "scroll_hint": "Scroll to explore"
+    "title_1": "We design and build your idea",
+    "title_2": "Shaped with you until it’s real",
+    "text": "For startups and founders in Saudi Arabia. You bring the idea, we hand you something ready to launch",
+    "scroll_hint": "Scroll to explore",
+    "reply": "We reply within 48 hours"
   },
   "footer": {
     "rights": "All rights reserved to sagh"
@@ -95,6 +97,20 @@
     "text": "A few of the identities and websites we've shaped",
     "visit": "Visit project",
     "status_soon": "Coming soon",
-    "status_closed": "Closed"
+    "status_closed": "Closed",
+    "case_study": "Read the case study"
+  },
+  "packages": {
+    "eyebrow": "PACKAGES",
+    "title": "From identity to your product’s first version",
+    "sub": "Pick the closest fit. You get a final quote once we have your brief",
+    "from": "From",
+    "currency": "SAR",
+    "cta": "Request this package",
+    "booking": "We book project starts by our schedule, and give you the nearest start date with the quote",
+    "care_period": "per month",
+    "care_cta": "Ask about care",
+    "care_wa": "Hello Sagh team, I would like to ask about the care plan",
+    "footnote": "Prices are in Saudi riyals and exclude VAT if applicable. The final quote follows your brief and is valid for 14 days. Domain and hosting are paid by the client."
   }
 }

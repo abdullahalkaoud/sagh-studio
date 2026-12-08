@@ -1,0 +1,111 @@
+{
+  "slug": "brain-memo",
+  "image": "/assets/uploads/brain-memo.webp",
+  "image_bg": "#f4f2ee",
+  "year": "2026",
+  "app_url": "https://brainmemo.app/ar/",
+  "ar": {
+    "seo_title": "برين ميمو: دراسة حالة تطبيق تفريغ وتلخيص بخصوصية كاملة | صاغ",
+    "seo_description": "كيف صممنا وبنينا برين ميمو، تطبيق يسجّل ويلخّص الاجتماعات على الجوال بدون رفع أي شي للإنترنت",
+    "eyebrow": "دراسة حالة",
+    "title": "برين ميمو",
+    "summary": "تطبيق يسجّل اجتماعاتك ومحاضراتك ويلخّصها، وكل شي يصير على جوالك",
+    "meta_line": "تطبيق iOS وAndroid · ٢٠٢٦ · منتج صاغ",
+    "image_alt": "واجهات تطبيق برين ميمو على الجوال",
+    "sections": [
+      {
+        "heading": "المشكلة",
+        "lines": [
+          "اجتماعات ومحاضرات ومكالمات كثيرة، وما أحد يقدر يكتب كل شي.",
+          "والكلام الحساس، رفع تسجيلاته لخوادم خارجية قرار صعب.",
+          "وكنا نبي أداة تفهم اللهجة السعودية والخلط بين العربي والإنجليزي."
+        ]
+      },
+      {
+        "heading": "وش بنينا",
+        "lines": [
+          "صممنا وبنينا التطبيق من الصفر لـ iPhone وiPad وAndroid.",
+          "يسجّل، ويحوّل الكلام إلى نص، ويحدد من تكلّم، ويلخّص. وفي Pro تسأله عن اللي قيل.",
+          "التفريغ والتلخيص والبحث كلها تشتغل على المعالج داخل جوالك، حتى بدون إنترنت.",
+          "ويدعم العربي والإنجليزي، حتى لو اختلطا في الجملة نفسها."
+        ]
+      },
+      {
+        "heading": "قرارات اخترناها",
+        "items": [
+          "الخصوصية أولًا: التسجيلات ما تنرفع أبدًا، ولا يحتاج حساب أو إيميل.",
+          "يشتغل بدون إنترنت: كل المميزات الأساسية تعمل في وضع الطيران.",
+          "نحفظ كل شي مشفّر على الجهاز، ونقفل التطبيق ببصمة أو رمز.",
+          "نفهم اللهجة: الأجهزة الأقوى تشغّل نموذج مضبوط للهجة السعودية والخليجية.",
+          "مجاني للبداية: ٣٠٠ دقيقة تفريغ شهريًا، وPro لمن يبي أكثر."
+        ],
+        "note": "الثمن: تحميل واحد للنماذج، حوالي ٤ جيجا (وحوالي ٧ جيجا على الأجهزة بذاكرة ٨ جيجا فأكثر)، يفضّل على واي فاي."
+      },
+      {
+        "heading": "النتيجة",
+        "lines": [
+          "التطبيق منشور على App Store وGoogle Play.",
+          "يعمل على iOS ١٧ وما فوق، وAndroid ١١ وما فوق.",
+          "بواجهة عربية وإنجليزية، ويلخّص بأي من اللغتين."
+        ]
+      }
+    ],
+    "cta_title": "عندك فكرة تطبيق؟",
+    "cta_button": "ابدأ مشروعك",
+    "cta_secondary": "جرّب برين ميمو",
+    "cta_sub": "نرد عليك خلال 48 ساعة",
+    "back": "كل الأعمال"
+  },
+  "en": {
+    "seo_title": "Brain Memo case study: a private on-device meeting recorder | Sagh",
+    "seo_description": "How we designed and built Brain Memo, an app that records and summarizes meetings on your phone with nothing uploaded",
+    "eyebrow": "CASE STUDY",
+    "title": "Brain Memo",
+    "summary": "An app that records and summarizes your meetings and lectures, all on your phone",
+    "meta_line": "iOS and Android app · 2026 · A Sagh product",
+    "image_alt": "Brain Memo app screens on a phone",
+    "sections": [
+      {
+        "heading": "The problem",
+        "lines": [
+          "Meetings, lectures and calls pile up, and nobody can write everything down.",
+          "For sensitive conversations, uploading the recordings to outside servers is a hard choice.",
+          "And we wanted a tool that understands Saudi dialect and Arabic mixed with English."
+        ]
+      },
+      {
+        "heading": "What we built",
+        "lines": [
+          "We designed and built the app from scratch for iPhone, iPad and Android.",
+          "It records, transcribes, tells speakers apart and summarizes. In Pro, it also answers questions about what was said.",
+          "Transcription, summaries and search run on your phone's own processor, even offline.",
+          "It supports Arabic and English, including both in the same sentence."
+        ]
+      },
+      {
+        "heading": "Decisions we made",
+        "items": [
+          "Privacy first: recordings are never uploaded, and no account or email is needed.",
+          "Works offline: the core features run in airplane mode.",
+          "Everything is stored encrypted on the device, and the app locks with biometrics or a passcode.",
+          "Built for dialect: stronger devices run a model tuned for Saudi and Gulf dialects.",
+          "Free to start: 300 transcription minutes a month, with Pro for those who want more."
+        ],
+        "note": "The trade-off: a one-time model download of about 4 GB (about 7 GB on devices with 8 GB or more of RAM), best done on Wi-Fi."
+      },
+      {
+        "heading": "The result",
+        "lines": [
+          "The app is live on the App Store and Google Play.",
+          "It runs on iOS 17 and later, and Android 11 and later.",
+          "The interface is in Arabic and English, and summaries can be in either."
+        ]
+      }
+    ],
+    "cta_title": "Got an app idea?",
+    "cta_button": "Start your project",
+    "cta_secondary": "Try Brain Memo",
+    "cta_sub": "We reply within 48 hours",
+    "back": "All work"
+  }
+}
