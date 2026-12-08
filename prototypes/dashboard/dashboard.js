@@ -46,7 +46,7 @@ const I18N = {
     "pipe.cancel": "أُلغي النقل", "pipe.stageOf": (name) => `مرحلة ${name}`, "pipe.empty": "اسحب صفقة هنا",
     "col.client": "العميل", "col.package": "الباقة", "col.value": "القيمة", "col.stage": "المرحلة",
     "stage.lead": "عميل محتمل", "stage.quote": "عرض مرسل", "stage.negotiating": "تفاوض", "stage.signed": "موقّع", "stage.paid": "مدفوع",
-    "pkg.identity": "هوية بصرية", "pkg.landing": "صفحة هبوط", "pkg.website": "موقع", "pkg.mvp": "تطبيق MVP",
+    "pkg.identity": "هوية بصرية", "pkg.landing": "صفحة هبوط", "pkg.website": "موقع إلكتروني", "pkg.mvp": "تطبيق MVP",
     "prod.title": "المنتجات", "prod.sub": "منتجات صاغ الخاصة", "prod.name": "حفظتها",
     "prod.placeholder": "أرقام مؤقتة", "prod.users": "المستخدمون", "prod.subs": "المشتركون", "prod.saves": "الحفظ",
     "prod.spark": "الحفظ اليومي، آخر 30 يومًا", "prod.sparkLabel": "خط الحفظ اليومي لآخر 30 يومًا (أرقام مؤقتة)",
@@ -158,6 +158,9 @@ const t = (key, ...args) => { const v = I18N[state.lang][key]; return typeof v =
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const nf = new Intl.NumberFormat("en-US");
 const num = (n) => nf.format(Math.round(n));
+// Percent kept as one left-to-right unit inside Arabic text (else it shows as "%30").
+const pctTxt = (n) => (state.lang === "ar" ? `⁦${n}%⁩` : `${n}%`);
+const pct = pctTxt;
 const sar = (n) => (state.lang === "ar" ? `${num(n)} ر.س` : `SAR ${num(n)}`);
 const leadById = (id) => LEADS.find((l) => l.id === id);
 const leadName = (l) => l[state.lang];
@@ -227,7 +230,7 @@ function renderReport() {
     { key: "collected", value: sar(m.collected), ratio: m.collected / TARGETS.collected, target: sar(TARGETS.collected), met: m.collected >= TARGETS.collected, left: sar(Math.max(0, TARGETS.collected - m.collected)) },
     { key: "quotes", value: num(m.quotes), ratio: m.quotes / TARGETS.quotes, target: num(TARGETS.quotes), met: m.quotes >= TARGETS.quotes, left: num(Math.max(0, TARGETS.quotes - m.quotes)) },
     { key: "signed", value: num(m.signed), ratio: m.signed / TARGETS.signed, target: num(TARGETS.signed), met: m.signed >= TARGETS.signed, left: num(Math.max(0, TARGETS.signed - m.signed)) },
-    { key: "winRate", value: `${m.winRate}%`, ratio: m.winRate / TARGETS.winRate, target: `${TARGETS.winRate}%`, met: m.winRate >= TARGETS.winRate, left: `${Math.max(0, TARGETS.winRate - m.winRate)}%` },
+    { key: "winRate", value: pct(m.winRate), ratio: m.winRate / TARGETS.winRate, target: pct(TARGETS.winRate), met: m.winRate >= TARGETS.winRate, left: pct(Math.max(0, TARGETS.winRate - m.winRate)) },
     { key: "qualified", value: num(m.qualified), ratio: m.qualified / TARGETS.qualified, target: num(TARGETS.qualified), met: m.qualified >= TARGETS.qualified, left: num(Math.max(0, TARGETS.qualified - m.qualified)) },
   ];
   $("#kpis").innerHTML = cards.map((c) => `
@@ -265,7 +268,7 @@ function renderGauge(ratio) {
           ${ticks}
         </g>
       </svg>
-      <p class="gauge-value num">${pct}%</p>
+      <p class="gauge-value num">${esc(pctTxt(pct))}</p>
       <p class="gauge-caption"><span class="num">${esc(sar(metrics().collected))}</span><br>${esc(t("gaugeCaption"))}</p>
     </div>`;
 }
