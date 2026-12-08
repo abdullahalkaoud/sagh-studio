@@ -400,11 +400,11 @@ function renderLeads() {
         <span class="lead-name">${esc(project || name || "—")}${l.live ? "" : exTag()}</span>
         <span class="lead-sub">${project && name ? `${esc(name)} · ` : ""}<span class="ref" dir="ltr">${esc(l.ref)}</span></span>
       </th>
-      <td class="wrap">${dash(L(l.services))}</td>
-      <td class="wrap">${dash(L(l.budget))}</td>
-      <td class="wrap">${dash(L(l.timeline))}</td>
-      <td class="num nowrap">${l.date ? `${esc(fmtDate(l.date))}${l.time ? `<span class="lead-sub" dir="ltr">${esc(l.time)}</span>` : ""}` : dash("")}</td>
-      <td>${statusPill(l.status)}</td>
+      <td class="wrap" data-label="${esc(t("col.services"))}"><span>${dash(L(l.services))}</span></td>
+      <td class="wrap" data-label="${esc(t("col.budget"))}"><span>${dash(L(l.budget))}</span></td>
+      <td class="wrap" data-label="${esc(t("col.timeline"))}"><span>${dash(L(l.timeline))}</span></td>
+      <td class="num nowrap" data-label="${esc(t("col.date"))}"><span>${l.date ? `${esc(fmtDate(l.date))}${l.time ? `<span class="lead-sub" dir="ltr">${esc(l.time)}</span>` : ""}` : dash("")}</span></td>
+      <td data-label="${esc(t("col.status"))}"><span>${statusPill(l.status)}</span></td>
     </tr>`;
   }).join("") : `<tr><td colspan="${span}" class="empty">${esc(emptyMsg)}</td></tr>`;
   const month = leadsLive() ? THIS_MONTH : DEMO_MONTH;
