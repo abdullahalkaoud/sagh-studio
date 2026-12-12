@@ -1,13 +1,13 @@
 # Hafiztha privacy policy
 
-Last updated: 8 December 2026
+Last updated: 12 December 2026
 
-Hafiztha (حفظتها) is an app where you keep your links, notes and places. This page tells you what we collect, why, where it is stored, when it is deleted, and how you control it. The Arabic version is the governing text; this is a translation.
+Hafiztha (حفظتها) is an app for phones (iPhone and Android) and the Mac where you keep your links, notes and places. This policy covers all of them; "your device" here means the phone or Mac you use the app on, and where something differs between them we say so. This page tells you what we collect, why, where it is stored, when it is deleted, and how you control it. The Arabic version is the governing text; this is a translation.
 
 **In short:** your saves are yours. No ads, no analytics or tracking tools of our own, and we do not sell your data or give it to advertisers. Your account and saves are stored inside Saudi Arabia. You can delete your account from inside the app at any time.
 
 ## 1. Who we are
-Hafiztha is an app by **Sagh (مؤسسة صاغ الابتكارية)**, a sole establishment in Riyadh, Saudi Arabia, commercial registration (unified national number) 7054787275. It is published on the App Store and Google Play under the name of the establishment's owner (Abdullah Alkaoud).
+Hafiztha is an app by **Sagh (مؤسسة صاغ الابتكارية)**, a sole establishment in Riyadh, Saudi Arabia, commercial registration (unified national number) 7054787275. It is published on the App Store (iPhone and Mac) and Google Play under the name of the establishment's owner (Abdullah Alkaoud).
 Sagh is the "controller" of your data: it decides why and how your data is used.
 Contact for anything about your data: support@sagh.co.
 We have not appointed a data protection officer; the owner answers privacy requests.
@@ -16,7 +16,7 @@ We have not appointed a data protection officer; the owner answers privacy reque
 
 **Your account**
 - Your email address, the date the account was created, and the time you confirmed you are 18 or older.
-- If you sign in with Apple or Google: only the identifier they give us for your account, and your email. We do not store your name or picture. With Apple you can hide your real email.
+- If you sign in with Apple or Google (available in the phone app; the Mac app signs in by email only): only the identifier they give us for your account, and your email. We do not store your name or picture. With Apple you can hide your real email.
 - If you sign in by email: we send you a 6-digit code valid for 10 minutes. We store a hash of the code, not the code.
 - Your sign-in session on each device: we store a hash of its key; it ends 90 days after last use.
 
@@ -27,24 +27,25 @@ We have not appointed a data protection officer; the owner answers privacy reque
 - The dates of saving and editing, and the last time you opened the save (for the "old, not revisited" filter).
 
 We do not download the clip, and we do not store its picture, description or author, nor its title unless you accept it as your save's title. Our server does not open the link or read the post.
-When you share a post to Hafiztha from another app, we take the link. The text that app sends with it is shown to you on your phone as a suggested title, with links and @handles removed. It is kept only if you accept or edit it; otherwise it is discarded and never reaches our server.
+When you share a post to Hafiztha from another app, paste a link you copied, or drag it onto the app's window on a Mac, we take the link. The text that comes with it is shown to you on your device as a suggested title, with links and @handles removed. It is kept only if you accept or edit it; otherwise it is discarded and never reaches our server. The app reads the clipboard only when you paste.
 
 **Previews (picture and title) and covers**
-- When you save a link from YouTube or a public website, your phone asks the source directly for the preview picture and the page title and shows them to you, so the source receives your IP address just as it does when you open the link. The picture and title stay on your phone temporarily (30 days at most) and do not reach our server, except the title if you accept it for your save. You can turn previews off in settings.
+- When you save a link from YouTube or a public website, your device asks the source directly for the preview picture and the page title and shows them to you, so the source receives your IP address just as it does when you open the link. The picture and title stay on your device temporarily (30 days at most) and do not reach our server, except the title if you accept it for your save. You can turn previews off in settings.
 - For links from TikTok, Instagram, Snapchat, X, Facebook, Threads, LinkedIn, Pinterest, Reddit and Telegram we ask for nothing.
-- If you choose a cover for a save: the emoji is stored with the save; a photo you pick from your own photos stays on your phone and is not uploaded to our server. It may be included in your phone's own backup with Apple or Google, like the rest of the app's data.
+- If you choose a cover for a save: the emoji is stored with the save; a photo you pick from your own photos or files stays on your device and is not uploaded to our server. It may be included in your device's backup under your own settings (such as Apple or Google backups), like the rest of the app's data.
 
 **Your places and the map (subscribers)**
+- The map and choosing a place by search are in the phone app only. The Mac app has no Google Maps library and does not contact Google: it shows your places as a list by the name you wrote, and everything in this part about coordinates, search and the library concerns the phone app.
 - When you choose a place for a save, we store: the place's identifier at Google, and the name you typed or confirmed. We do not store Google's name for the place, its address, rating or photos.
 - Your phone gets the place's coordinates from Google and keeps them on the phone temporarily (less than 30 days) to draw the map. They are not stored on our server.
 - Place search and the map run between your phone and Google directly: Google receives the text you type in the search, your IP address, the part of the map you view, and the app's language. We do not send it your email or your location.
-- The Google Maps library inside the app sends Google, by itself and for Google's own purposes: your phone's model and system version, crash and performance data from the library, your IP address, how you move the map (panning and zooming), and a pseudonymous identifier specific to the library, without your name or email (not the advertising identifier), that Google uses to measure use of its library. This data does not reach us, and we cannot turn it off while the map is in the app; it may start when the app starts, before you open the map.
-- "Open in Google Maps" opens Google Maps with the name you wrote.
+- The Google Maps library inside the phone app sends Google, by itself and for Google's own purposes: your phone's model and system version, crash and performance data from the library, your IP address, how you move the map (panning and zooming), and a pseudonymous identifier specific to the library, without your name or email (not the advertising identifier), that Google uses to measure use of its library. This data does not reach us, and we cannot turn it off while the map is in the app; it may start when the phone app starts, before you open the map.
+- "Open in Google Maps" opens Google Maps (on a Mac, in your browser) with the name you wrote and the place's identifier.
 
 **Your subscription (if you subscribe)**
 - Which store, which plan, its status, when it ends, whether it is in the free trial, and whether it renews.
 - The store's identifier for the purchase, so we can verify it with the store directly.
-- Payment itself is with Apple or Google Play. We do not receive your card details or your name with them.
+- Payment itself is with Apple (on iPhone and Mac) or Google Play. We do not receive your card details or your name with them.
 - At purchase we send the store an internal number for your Hafiztha account (not your email), so the purchase is linked to your account.
 
 **Shared lists and reports**
@@ -59,15 +60,15 @@ When you share a post to Hafiztha from another app, we take the link. The text t
 - To prevent abuse (such as guessing sign-in codes) we keep a hash of the IP address, not the address, deleted within two days.
 
 **On your device**
-- A copy of your saves is kept on your phone so the app works offline; it is erased when you sign out or delete your account.
-- That copy may be included in your phone's backup with Apple or Google, depending on your own device settings.
-- The sign-in key is kept in the device's secure storage.
+- A copy of your saves is kept on your device (phone or Mac) so the app works offline; it is erased when you sign out or delete your account.
+- That copy may be included in your device's backup under your own settings (such as Apple or Google backups).
+- The sign-in key is kept in your device system's secure storage.
 
 **What we do not collect:** your location, your contacts, the advertising identifier. The app asks for none of these permissions, and the map does not use your location. The app sees only the photo you pick yourself as a cover. We have added no analytics, crash-reporting or advertising tools of our own; what the Google Maps library sends to Google is described above.
 We do not ask for sensitive data; please do not put health or financial information or ID numbers, yours or anyone else's, in your notes.
 
 ## 3. Why we use it
-- To run the app for you: keep your saves, sync them across your devices, search them, and show your places on the map.
+- To run the app for you: keep your saves, sync them across your devices, search them, and show your places (on the map on a phone, as a list on a Mac).
 - To sign you in and protect your account.
 - To activate your subscription and verify it with the store.
 - To protect the service from abuse, and to review reports about shared lists and unblock requests.
@@ -86,10 +87,10 @@ Without an email address or an Apple or Google account we cannot create an accou
 **Your account and saves are stored on a server inside Saudi Arabia:** Oracle Cloud, Riyadh region. Backups are in Riyadh too. Emails are sent through the mail service in the same region.
 Oracle hosts the server and sends email on our behalf and does not use your data for its own purposes.
 
-**Parties you deal with directly from your phone:**
-- **Apple and Google (sign-in):** if you choose to sign in with them, they verify you and give us the result.
-- **Apple and Google Play (subscription):** purchase and billing are with them. Our server asks the store for your subscription status, and the store notifies us of renewal, cancellation or refund.
-- **Google (map and place search):** as in section 2. Google keeps and uses what it receives under its privacy policy: https://policies.google.com/privacy
+**Parties you deal with directly from your device:**
+- **Apple and Google (sign-in, in the phone app):** if you choose to sign in with them, they verify you and give us the result.
+- **Apple and Google Play (subscription):** purchase and billing are with them (Apple for iPhone and Mac). Our server asks the store for your subscription status, and the store notifies us of renewal, cancellation or refund.
+- **Google (map and place search, in the phone app):** as in section 2. Google keeps and uses what it receives under its privacy policy: https://policies.google.com/privacy
 - **YouTube and public websites:** the preview picture and title request, as in section 2.
 
 **Support mailbox:** your messages to support@sagh.co, and reports and unblock requests, are kept with our email provider, Google.
@@ -110,14 +111,14 @@ If the app is transferred to another party (sale or merger), we will tell you be
 - **After you delete your account:** sign-in stops at once; your data (including subscription data) is removed from the database within 7 days at most (usually within an hour) and from backups within 30 days at most.
 - **Backups:** kept 7 to 14 days, then erased automatically.
 - **Sign-in code:** 10 minutes. **Session:** 90 days from last use. **IP hash:** two days.
-- **On your phone:** preview pictures and titles 30 days, place coordinates less than 30 days; erased on sign-out.
+- **On your device:** preview pictures and titles 30 days, place coordinates (on a phone) less than 30 days; erased on sign-out.
 - **Deletion log:** we keep only the date deletion was requested and the date it was done, with no email and nothing that identifies you.
 
 ## 7. Your rights and how to use them
 - **Know and access:** your saves are visible to you in the app. A locked save (over the free plan's limit) appears as a locked item without its details; its full details are in the export file.
 - **Correct:** edit any open save in the app.
 - **Delete:** any save, open, locked or archived, in the app. Or your whole account from "Account" → "Delete my account and all my data".
-- **A copy of your data:** from "Account" → "Export your saves": an Excel file made on your phone with all your saves, open, locked and archived, with their links, the titles you accepted, notes, tags, places and dates. For the rest of your data, such as your lists' names, ask us.
+- **A copy of your data:** from "Account" in the phone app → "Export your saves": an Excel file made on your phone with all your saves, open, locked and archived, with their links, the titles you accepted, notes, tags, places and dates. The Mac app has no export for now: export from the phone app, or ask us for your copy at support@sagh.co. For the rest of your data, such as your lists' names, ask us.
 - **Withdraw consent:** by deleting your account, by stopping the sharing of a list, and by turning previews off in settings.
 
 For any request, email support@sagh.co. We reply within 30 days; if we need more time we will tell you why before then. We may ask you to confirm that you own the account.
@@ -128,7 +129,7 @@ If you are not satisfied with our reply, you can complain to the Saudi Data & AI
 Deletion is final and we cannot restore your data afterwards.
 **Deleting your account does not cancel your subscription.** If you have a subscription from the App Store or Google Play, cancel it in the store settings first, or billing continues.
 If you signed in with Apple or Google, after deletion you can remove Hafiztha from your account settings with them.
-If you removed the app from your phone and want to delete your account without installing it again, use this page: https://api.hafiztha.sagh.co/delete-account
+If you removed the app from your device and want to delete your account without installing it again, use this page: https://api.hafiztha.sagh.co/delete-account
 
 ## 9. Security
 The connection between the app and the server is encrypted. The database is not reachable from the internet directly. Sign-in codes and session keys are stored as hashes, not as text. Access to the server is by a key held only by the owner.
@@ -139,7 +140,7 @@ Hafiztha is for people aged 18 or older, and by signing up you confirm that. If 
 
 ## 11. Third-party services
 When you open a save, it opens in its original app or site (such as TikTok, Instagram or YouTube), and that app's privacy policy applies.
-The app includes Google Maps features and content; your use of them is subject to the Google Privacy Policy: https://policies.google.com/privacy
+The phone app includes Google Maps features and content; your use of them is subject to the Google Privacy Policy: https://policies.google.com/privacy
 Hafiztha is not affiliated with or endorsed by these platforms.
 
 ## 12. Changes
@@ -150,6 +151,7 @@ If we change this policy we update the date above and record the change here. If
 - 3 December 2026: clarified what the Google Maps library sends to Google by itself (device type, crash and performance data, map movement, and an identifier specific to the library).
 - 3 December 2026: added lists, sharing them with a link and reports about them, the archive limit, and exporting saves as an Excel file.
 - 8 December 2026: added the preview title (requested by your phone from the source with the picture), the save title you write or accept, and the suggested title from text that comes with a share.
+- 12 December 2026: added the Mac app and what differs in it (email sign-in, places as a list with no map or place search, purchase through Apple, export from the phone app); "your phone" became "your device" where it holds for both; and mentioned the suggested title when you paste or drag a link.
 
 ## 13. Contact
 Sagh (مؤسسة صاغ الابتكارية) · Riyadh · support@sagh.co · sagh.co/hafiztha

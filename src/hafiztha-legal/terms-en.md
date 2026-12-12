@@ -1,6 +1,6 @@
 # Hafiztha terms of use
 
-Last updated: 8 December 2026
+Last updated: 12 December 2026
 
 The Arabic version is the governing text; this is a translation.
 
@@ -12,7 +12,7 @@ The Arabic version is the governing text; this is a translation.
 - These terms are governed by the laws of the Kingdom of Saudi Arabia.
 
 ## 1. Who we are and what you agree to
-Hafiztha is provided by **Sagh (مؤسسة صاغ الابتكارية)**, a sole establishment in Riyadh, Saudi Arabia, commercial registration (unified national number) 7054787275, called "Sagh" or "we" here. The app is published on the App Store and Google Play under the name of the establishment's owner (Abdullah Alkaoud). Contact: support@sagh.co.
+Hafiztha is provided by **Sagh (مؤسسة صاغ الابتكارية)**, a sole establishment in Riyadh, Saudi Arabia, commercial registration (unified national number) 7054787275, called "Sagh" or "we" here. The app is published on the App Store (iPhone and Mac) and Google Play under the name of the establishment's owner (Abdullah Alkaoud). Contact: support@sagh.co.
 By creating an account you agree to these terms and to the [privacy policy](/hafiztha/en/privacy). If you do not agree, do not use the app.
 
 ## 2. Who may use it
@@ -39,17 +39,17 @@ The app keeps the link and your own words. A save opens in its original app or s
 - If we change the free limits, we will not delete saves you made before the change.
 
 ## 5. The Hafiztha Plus subscription
-- **What you get:** saves without a limit in the library and in the archive, the map with place search, and sharing lists with a link. All other features are in the free plan.
+- **What you get:** saves without a limit in the library and in the archive, the map with place search (in the phone app; on a Mac your places show as a list), and sharing lists with a link. All other features are in the free plan.
 - **Plans:** yearly at SAR 99 and monthly at SAR 9.99, including applicable taxes. The price the store shows you on the subscription screen at purchase is the one that applies, and may differ by the country of your store account.
 - **Free trial:** 7 days for first-time subscribers, once only. If you do not cancel before it ends, your paid subscription starts automatically and you are charged the price of the plan you chose. The subscription screen shows whether the trial is available to you.
 - **Renewal:** your subscription renews automatically every year or every month at the same price until you cancel. Cancel at least 24 hours before the renewal date to avoid being charged.
-- **Payment:** through your App Store or Google Play account, depending on your device. Sagh does not receive your card details.
+- **Payment:** through your App Store (iPhone and Mac) or Google Play account, depending on your device. Sagh does not receive your card details.
 - **Cancelling:** from "Account" → "Manage subscription", or from Subscriptions in your Apple settings or in Google Play. After cancelling, you keep the subscription's features until the end of the paid period. Removing the app or deleting your account does not cancel the subscription.
 - **Refunds:** refund requests go to the store you bought from, and the store decides (Apple: reportaproblem.apple.com; Google Play: from your order history). If you subscribed, did not use the subscription's features and ask for a refund within 7 days, write to us and we will support your request. If the store refunds the amount, the subscription's features stop.
 - **Payment problems:** if the store cannot charge a renewal, the subscription's features may stop until you update your payment method in the store.
 - **Price changes:** apply to you only after you are notified through the store under its rules, and you can cancel before then.
-- **When your subscription ends:** none of your saves is deleted. You return to the free plan: the 100 oldest saves in your library stay open and the rest are locked, the map is locked, the links of your shared lists stop, and your place names stay saved. Everything in your archive stays yours, but you cannot archive more until it drops below 30. Everything returns as it was when you renew, and your lists' links work again by themselves as long as you have not stopped sharing them. You can export all your saves, open and locked, at any time.
-- **The subscription is tied to the Hafiztha account** you bought it from, and works on your devices signed in to that account. Use "Restore my subscription" if you change phones.
+- **When your subscription ends:** none of your saves is deleted. You return to the free plan: the 100 oldest saves in your library stay open and the rest are locked, the map is locked, the links of your shared lists stop, and your place names stay saved. Everything in your archive stays yours, but you cannot archive more until it drops below 30. Everything returns as it was when you renew, and your lists' links work again by themselves as long as you have not stopped sharing them. You can export all your saves, open and locked, at any time from the phone app, or ask us for your copy.
+- **The subscription is tied to the Hafiztha account** you bought it from, and works on your devices signed in to that account. Use "Restore my subscription" if you change devices.
 
 ## 6. Your content
 - Your titles, notes, tags and types are yours.
@@ -85,7 +85,7 @@ If you do, we may stop a list's link, stop your sharing or suspend the account, 
 
 ## 9. Third-party content and platforms
 The links you save lead to platforms and sites we do not own or control (such as TikTok, Instagram, Snapchat, X and YouTube). Their content belongs to its owners and is subject to those platforms' terms. Hafiztha is not affiliated with or endorsed by them, and their names are their owners' trademarks.
-Preview pictures are requested by your phone from YouTube or from the site itself and remain their owners' property.
+Preview pictures are requested by your device from YouTube or from the site itself and remain their owners' property.
 
 **Google Maps:** the app includes Google Maps features and content. Your use of them is subject to the Google Maps/Google Earth Additional Terms of Service (https://maps.google.com/help/terms_maps/) and the Google Privacy Policy (https://policies.google.com/privacy). Place and map data may be inaccurate or out of date; check the place and its hours before you go.
 
@@ -106,7 +106,7 @@ We work to keep the app available at all times, but we do not guarantee it will 
 You can delete your account at any time from "Account", or from the account deletion page (https://api.hafiztha.sagh.co/delete-account). Deletion is final; details and timings are in the privacy policy. Deleting the account does not cancel your store subscription; cancel it there first.
 We may suspend your account for a serious or repeated breach of these terms, after warning you where possible, and will give you a copy of your saves if you ask within 30 days, unless the law prevents it.
 
-## 14. Terms specific to the App Store (iPhone users)
+## 14. Terms specific to the App Store (iPhone and Mac users)
 - These terms are between you and Sagh, not Apple. Sagh is responsible for the app and its content.
 - Your licence is limited to using the app on Apple devices you own or control, as the App Store usage rules allow.
 - Apple has no obligation to maintain or support the app.
