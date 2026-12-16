@@ -5,10 +5,25 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{{title}}</title>
 <meta name="description" content="{{description}}">
+<link rel="icon" href="/tammat/favicon.ico" sizes="48x48">
+<link rel="icon" href="/tammat/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/tammat/apple-touch-icon.png">
+<link rel="manifest" href="/tammat/site.webmanifest">
+<meta name="theme-color" content="#3f3cbb">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{site_name}}">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:url" content="{{og_url}}">
+<meta property="og:locale" content="{{og_locale}}">
+<meta property="og:image" content="https://sagh.co/tammat/og-1200x630.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <!-- SAG-181 (2026-12-16): "coming soon" page for the tasks & habits app «تمَّت». Abdullah's decision: no waitlist, no
      form, no email collection, so no cookies, no GTM, no JS. The name comes from src/tammat/content.json ("name"),
      one place to change. The mark next to the name is a CSS placeholder until Design delivers the logo.
-     Screenshots are the mid-fi screens from innovation/concepts/tasks-app/screens-v1 (03, 04, 08). -->
+     Screenshots are the mid-fi screens from innovation/concepts/tasks-app/screens-v1 (03, 04, 08).
+     2026-12-16 later: logo F «التوقيع» finals from Design (design/logo-tammat/final): mark.svg, favicon set, webmanifest, OG image. -->
 <style>
 @font-face{font-family:"Alexandria";src:url("/fonts/alexandria.woff2") format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Plex";src:url("/fonts/ibm-plex-sans-arabic-400.woff2") format("woff2");font-weight:400;font-display:swap}
@@ -20,14 +35,12 @@ a{color:inherit}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 .nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
 .logo{font-family:"Alexandria";font-weight:700;font-size:24px;display:flex;align-items:center;gap:10px;text-decoration:none}
-/* placeholder mark: a rounded indigo tile with a check, until the logo arrives */
-.mark{width:30px;height:30px;border-radius:9px;background:var(--accent);display:inline-grid;place-items:center;flex:none}
-.mark::after{content:"";width:14px;height:8px;border:3px solid #fff;border-top:0;border-right:0;transform:translateY(-2px) rotate(-45deg)}
-[dir=rtl] .mark::after{transform:translateY(-2px) rotate(-45deg)}
+.mark{width:34px;height:34px;flex:none;display:block}
 .nav .right{display:flex;gap:10px;align-items:center}
 .pill{font-size:13.5px;border-radius:999px;padding:5px 13px;background:var(--soft);color:var(--mid);text-decoration:none}
 .pill.amber{background:var(--amber-soft);color:#7a5200;font-weight:600}
-.hero{text-align:center;padding:56px 0 20px}
+.hero{text-align:center;padding:40px 0 20px}
+.hero-mark{display:block;margin:0 auto 22px;width:88px;height:88px;border-radius:22px;box-shadow:0 12px 30px rgba(63,60,187,.25)}
 .eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:14px;color:var(--mid);background:#fff;border-radius:999px;padding:5px 14px;box-shadow:var(--card)}
 .eyebrow b{color:var(--accent)}
 h1{font-family:"Alexandria";font-weight:700;font-size:clamp(40px,7vw,76px);line-height:1.2;margin:22px auto 14px;max-width:14ch}
@@ -63,11 +76,12 @@ footer a:hover{text-decoration:underline}
 <body>
 <div class="wrap">
 <header class="nav">
-  <a class="logo" href="#top" aria-label="{{name}}"><span class="mark" aria-hidden="true"></span>{{name}}</a>
+  <a class="logo" href="#top" aria-label="{{name}}"><img class="mark" src="/tammat/mark.svg" alt="" width="34" height="34">{{name}}</a>
   <div class="right"><span class="pill hide">{{platforms}}</span><span class="pill amber">{{soon_short}}</span><a class="pill" href="{{alt_href}}" lang="{{alt_lang}}" hreflang="{{alt_lang}}">{{alt_label}}</a></div>
 </header>
 
 <div class="hero" id="top">
+  <img class="hero-mark" src="/tammat/mark.svg" alt="" width="88" height="88">
   <span class="eyebrow"><b>{{eyebrow_b}}</b> {{eyebrow}}</span>
   <h1>{{h1_a}} <span class="hl">{{h1_hl}}</span></h1>
   <p class="lead">{{lead}}</p>

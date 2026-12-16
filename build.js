@@ -498,6 +498,11 @@ console.log("copied src/hafiztha/ -> dist/hafiztha/");
     console.log(`built ${path.relative(root, out)}`);
   }
   copy("src/tammat/shots", "tammat/shots");
+  // Logo F finals (Design, SAG-181): favicon set, web manifest, OG image, the mark and the Arabic lockup.
+  for (const f of ["favicon.ico", "favicon.svg", "favicon-16.png", "favicon-32.png", "favicon-48.png", "apple-touch-icon.png",
+    "icon-192.png", "icon-512.png", "icon-512-maskable.png", "site.webmanifest", "og-1200x630.png", "mark.svg", "lockup-ar.svg"]) {
+    copy(`src/tammat/${f}`, `tammat/${f}`);
+  }
 }
 
 // «حفظتها» terms and privacy at /hafiztha/terms and /hafiztha/privacy (cards SAG-53, SAG-68): Legal's published

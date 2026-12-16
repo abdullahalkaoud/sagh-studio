@@ -41,7 +41,10 @@
     "home_label": "صاغ",
     "alt_href": "/tammat/en/",
     "alt_lang": "en",
-    "alt_label": "English"
+    "alt_label": "English",
+    "site_name": "صاغ",
+    "og_url": "https://sagh.co/tammat/",
+    "og_locale": "ar_SA"
   },
   "en": {
     "name": "Tammat",
@@ -84,6 +87,9 @@
     "home_label": "Sagh",
     "alt_href": "/tammat/",
     "alt_lang": "ar",
-    "alt_label": "العربية"
+    "alt_label": "العربية",
+    "site_name": "Sagh",
+    "og_url": "https://sagh.co/tammat/en/",
+    "og_locale": "en_US"
   }
 }
