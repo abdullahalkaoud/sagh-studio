@@ -477,6 +477,29 @@ console.log("copied styles.css, main.js, consent.js, admin/, fonts/, assets/");
 copy("src/hafiztha", "hafiztha");
 console.log("copied src/hafiztha/ -> dist/hafiztha/");
 
+// «تمَّت» coming-soon page (card SAG-181): one template, two languages, Arabic at /tammat/ and English at
+// /tammat/en/. Static like the Hafiztha page: no form, no GTM, no cookies, no JS. The app's name is the
+// "name" key of src/tammat/content.json. Indexable (canonical + hreflang), listed in the sitemap.
+{
+  const template = fs.readFileSync(path.join(root, "src/tammat/index.html"), "utf8");
+  const all = JSON.parse(fs.readFileSync(path.join(root, "src/tammat/content.json"), "utf8"));
+  const pages = { ar: { dir: "rtl", path: "/tammat/" }, en: { dir: "ltr", path: "/tammat/en/" } };
+  for (const [lang, page] of Object.entries(pages)) {
+    const data = { lang, dir: page.dir, ...all[lang] };
+    const html = template.replace(/\{\{(\w+)\}\}/g, (_, key) => {
+      if (data[key] == null || data[key] === "") throw new Error(`src/tammat/index.html: no value for "${key}" (${lang})`);
+      return escape(data[key]);
+    });
+    const other = pages[lang === "ar" ? "en" : "ar"].path;
+    const out = path.join(dist, page.path.replace(/^\//, ""), "index.html");
+    fs.mkdirSync(path.dirname(out), { recursive: true });
+    fs.writeFileSync(out, withHead(html, seoHead({ path: page.path, alt: other, lang, title: data.title, description: data.description, noOg: true })));
+    sitemapUrls.push([page.path, other]);
+    console.log(`built ${path.relative(root, out)}`);
+  }
+  copy("src/tammat/shots", "tammat/shots");
+}
+
 // «حفظتها» terms and privacy at /hafiztha/terms and /hafiztha/privacy (cards SAG-53, SAG-68): Legal's published
 // text in src/hafiztha-legal/*.md + page.html. The app's sign-in and account screens link to these two paths.
 // Static like the waitlist page: no GTM, no cookies.
