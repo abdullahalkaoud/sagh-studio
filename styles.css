@@ -574,8 +574,8 @@ html[lang="ar"] .contact__title { line-height: 1.35; }
   scroll-snap-stop: always;
 }
 @media (min-width: 760px) {
-  /* two full cards in the middle, half a card on each side */
-  .projects__track { --gap: 20px; --card: calc((100% - 3 * var(--gap)) / 3); --peek: calc(var(--card) / 2); }
+  /* one card in the middle at the old two-column width (square-ish, not tall), half a card on each side */
+  .projects__track { --gap: 20px; --card: calc((100% - 2 * var(--gap)) / 2); --peek: calc(var(--card) / 2); }
 }
 .projects__nav { display: none; }
 @media (pointer: fine) and (min-width: 760px) {
