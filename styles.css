@@ -543,11 +543,13 @@ html[lang="ar"] .contact__title { line-height: 1.35; }
    centred card, half a card visible on each side under a fade mask, drag/swipe, arrows on fine pointers,
    RTL-aware. The track is the only thing that scrolls sideways; the section clips it so the page never does. */
 .projects { overflow-x: clip; }
-.projects__scroller { position: relative; }
+.projects__scroller { position: relative; container-type: inline-size; }
 .projects__track {
   --gap: 16px;
-  --peek: 14%;                 /* phone: part of the previous/next card on each side */
-  --card: calc(100% - 2 * var(--peek) - 2 * var(--gap));
+  /* Sizes are in cqw (the scroller's width): a plain % here would resolve against the track's content box,
+     which already excludes the padding below, and the maths would go round in circles. */
+  --peek: 9cqw;                /* phone: part of the previous/next card on each side */
+  --card: calc(100cqw - 2 * var(--peek) - 2 * var(--gap));
   display: flex;
   gap: var(--gap);
   overflow-x: auto;
@@ -560,8 +562,8 @@ html[lang="ar"] .contact__title { line-height: 1.35; }
   padding-block: 6px 12px; /* room for the hover lift/shadow */
   cursor: grab;
   /* the edge halves fade out: "there is more" */
-  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--peek), #000 calc(100% - var(--peek)), transparent 100%);
-  mask-image: linear-gradient(to right, transparent 0, #000 var(--peek), #000 calc(100% - var(--peek)), transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 calc(var(--peek) + var(--gap)), #000 calc(100% - var(--peek) - var(--gap)), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 calc(var(--peek) + var(--gap)), #000 calc(100% - var(--peek) - var(--gap)), transparent 100%);
 }
 .projects__track::-webkit-scrollbar { display: none; }
 .projects__track.is-dragging { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; }
@@ -575,7 +577,7 @@ html[lang="ar"] .contact__title { line-height: 1.35; }
 }
 @media (min-width: 760px) {
   /* one card in the middle at the old two-column width (square-ish, not tall), half a card on each side */
-  .projects__track { --gap: 20px; --card: calc((100% - 2 * var(--gap)) / 2); --peek: calc(var(--card) / 2); }
+  .projects__track { --gap: 20px; --card: calc((100cqw - 2 * var(--gap)) / 2); --peek: calc(var(--card) / 2); }
 }
 .projects__nav { display: none; }
 @media (pointer: fine) and (min-width: 760px) {
