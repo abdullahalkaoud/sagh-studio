@@ -539,39 +539,43 @@ html[lang="ar"] .contact__title { line-height: 1.35; }
 /* ---------- Projects ---------- */
 .projects { padding: 96px 0 40px; }
 .projects .section-sub { max-width: 46ch; color: var(--muted); }
-/* Horizontal snap scroller (SAG-220): drag/swipe, scroll-snap, arrows on fine pointers, RTL-aware.
-   The track is the only thing that scrolls sideways; the section clips it so the page never does. */
+/* Horizontal snap scroller (SAG-220): endless loop (main.js clones the cards at both ends), snap to the
+   centred card, half a card visible on each side under a fade mask, drag/swipe, arrows on fine pointers,
+   RTL-aware. The track is the only thing that scrolls sideways; the section clips it so the page never does. */
 .projects { overflow-x: clip; }
 .projects__scroller { position: relative; }
 .projects__track {
   --gap: 16px;
+  --peek: 14%;                 /* phone: part of the previous/next card on each side */
+  --card: calc(100% - 2 * var(--peek) - 2 * var(--gap));
   display: flex;
   gap: var(--gap);
   overflow-x: auto;
   overflow-y: hidden;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
-  scroll-padding-inline: 0;
+  padding-inline: calc(var(--peek) + var(--gap));
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
   padding-block: 6px 12px; /* room for the hover lift/shadow */
   cursor: grab;
+  /* the edge halves fade out: "there is more" */
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--peek), #000 calc(100% - var(--peek)), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 var(--peek), #000 calc(100% - var(--peek)), transparent 100%);
 }
 .projects__track::-webkit-scrollbar { display: none; }
 .projects__track.is-dragging { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; }
 .projects__track.is-dragging .project { pointer-events: none; }
+.projects__track.is-jumping { scroll-behavior: auto; scroll-snap-type: none; }
 .projects__track:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: 12px; }
 .projects__track > .project {
-  flex: 0 0 min(84%, 420px); /* phone: one card + a peek of the next */
-  scroll-snap-align: start;
+  flex: 0 0 var(--card);
+  scroll-snap-align: center;
   scroll-snap-stop: always;
 }
 @media (min-width: 760px) {
-  .projects__track { --gap: 20px; }
-  .projects__track > .project { flex-basis: calc((100% - var(--gap)) / 2.2); } /* two cards + a peek of the third */
-}
-@media (min-width: 1100px) {
-  .projects__track > .project { flex-basis: calc((100% - 2 * var(--gap)) / 2.6); }
+  /* two full cards in the middle, half a card on each side */
+  .projects__track { --gap: 20px; --card: calc((100% - 3 * var(--gap)) / 3); --peek: calc(var(--card) / 2); }
 }
 .projects__nav { display: none; }
 @media (pointer: fine) and (min-width: 760px) {
@@ -817,21 +821,46 @@ html[lang="ar"] .contact__title { line-height: 1.35; }
   color: rgba(242, 239, 230, 0.7);
 }
 .token {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
   padding: 0 10px;
-  border: 0;
   border-bottom: 2px dashed var(--accent);
   border-radius: 8px 8px 2px 2px;
   background: rgba(209, 255, 51, 0.12);
   color: var(--on-panel);
-  font: inherit;
   line-height: 1.5;
   cursor: pointer;
   transition: background-color 0.2s;
 }
-.token::after { content: "↻"; font-size: 0.5em; color: var(--accent); }
+/* The word is a native <select> (SAG-220: visitors did not notice the words were tappable); the lime chevron says "pick". */
+.token__select {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  padding: 0 1.1em 0 0;
+  cursor: pointer;
+  max-width: 70vw;
+}
+[dir="ltr"] .token__select { padding: 0 0 0 1.1em; }
+.token__select option { color: #1a1a17; background: #fff; font-size: 18px; }
+.token__select:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+.token::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 10px;
+  top: 50%;
+  width: 0.45em;
+  height: 0.45em;
+  border: 2px solid var(--accent);
+  border-width: 0 0 2px 2px;
+  transform: translateY(-70%) rotate(-45deg);
+  pointer-events: none;
+}
 .token:hover { background: rgba(209, 255, 51, 0.2); }
 .token.is-changed { animation: swap 0.35s var(--ease); }
 @keyframes swap { 0% { transform: translateY(6px); opacity: 0.2; } 100% { transform: none; opacity: 1; } }

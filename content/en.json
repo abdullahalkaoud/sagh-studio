@@ -9,6 +9,7 @@
       "within a month",
       "in 3 months"
     ],
+    "timing_label": "When to start",
     "title_1": "Got an idea?",
     "title_2": "Let's shape it together",
     "wa_idea": "Idea: {idea}",
@@ -23,6 +24,7 @@
       "a mobile app",
       "identity + website"
     ],
+    "type_label": "Project type",
     "reply": "Send your sentence and we reply within 48 hours"
   },
   "nav": {

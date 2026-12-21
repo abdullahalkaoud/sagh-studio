@@ -272,12 +272,15 @@ collections:
       - name: type_options
         label: خيارات نوع المشروع
         widget: list
-        hint: الخيار الأول هو الظاهر افتراضياً؛ الزائر يضغط ليتنقل بينها
+        hint: الخيار الأول هو الظاهر افتراضياً؛ تظهر كقائمة منسدلة
         min: 1
         field:
           name: item
           label: خيار
           widget: string
+      - name: type_label
+        label: تسمية قائمة نوع المشروع (لقارئ الشاشة)
+        widget: string
       - name: sentence_middle
         label: وسط الجملة
         widget: string
@@ -291,6 +294,9 @@ collections:
           name: item
           label: خيار
           widget: string
+      - name: timing_label
+        label: تسمية قائمة التوقيت (لقارئ الشاشة)
+        widget: string
       - name: placeholder
         label: نص خانة الفكرة
         widget: string
@@ -534,12 +540,15 @@ collections:
       - name: type_options
         label: خيارات نوع المشروع
         widget: list
-        hint: الخيار الأول هو الظاهر افتراضياً؛ الزائر يضغط ليتنقل بينها
+        hint: الخيار الأول هو الظاهر افتراضياً؛ تظهر كقائمة منسدلة
         min: 1
         field:
           name: item
           label: خيار
           widget: string
+      - name: type_label
+        label: Project type dropdown label (screen readers)
+        widget: string
       - name: sentence_middle
         label: وسط الجملة
         widget: string
@@ -553,6 +562,9 @@ collections:
           name: item
           label: خيار
           widget: string
+      - name: timing_label
+        label: Timing dropdown label (screen readers)
+        widget: string
       - name: placeholder
         label: نص خانة الفكرة
         widget: string
