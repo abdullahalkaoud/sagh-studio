@@ -539,8 +539,55 @@ html[lang="ar"] .contact__title { line-height: 1.35; }
 /* ---------- Projects ---------- */
 .projects { padding: 96px 0 40px; }
 .projects .section-sub { max-width: 46ch; color: var(--muted); }
-.projects__grid { display: grid; gap: 16px; }
-@media (min-width: 760px) { .projects__grid { grid-template-columns: repeat(2, 1fr); gap: 20px; } }
+/* Horizontal snap scroller (SAG-220): drag/swipe, scroll-snap, arrows on fine pointers, RTL-aware.
+   The track is the only thing that scrolls sideways; the section clips it so the page never does. */
+.projects { overflow-x: clip; }
+.projects__scroller { position: relative; }
+.projects__track {
+  --gap: 16px;
+  display: flex;
+  gap: var(--gap);
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 0;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-block: 6px 12px; /* room for the hover lift/shadow */
+  cursor: grab;
+}
+.projects__track::-webkit-scrollbar { display: none; }
+.projects__track.is-dragging { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; }
+.projects__track.is-dragging .project { pointer-events: none; }
+.projects__track:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: 12px; }
+.projects__track > .project {
+  flex: 0 0 min(84%, 420px); /* phone: one card + a peek of the next */
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+@media (min-width: 760px) {
+  .projects__track { --gap: 20px; }
+  .projects__track > .project { flex-basis: calc((100% - var(--gap)) / 2.2); } /* two cards + a peek of the third */
+}
+@media (min-width: 1100px) {
+  .projects__track > .project { flex-basis: calc((100% - 2 * var(--gap)) / 2.6); }
+}
+.projects__nav { display: none; }
+@media (pointer: fine) and (min-width: 760px) {
+  .projects__nav { display: flex; gap: 8px; justify-content: flex-end; margin: 0 0 18px; }
+  .projects__arrow {
+    width: 44px; height: 44px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink, inherit);
+    display: grid; place-items: center; cursor: pointer;
+    transition: background 0.25s var(--ease), transform 0.25s var(--ease), opacity 0.25s var(--ease);
+  }
+  .projects__arrow:hover { background: var(--accent); transform: translateY(-1px); }
+  .projects__arrow:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .projects__arrow[disabled] { opacity: 0.35; cursor: default; transform: none; background: var(--surface); }
+  [dir="rtl"] .projects__arrow svg { transform: scaleX(-1); } /* "prev" always points towards the start */
+}
+@media (prefers-reduced-motion: reduce) { .projects__track { scroll-behavior: auto; } }
 
 .project {
   display: grid;

@@ -236,3 +236,68 @@ const smooth = (t) => t * t * (3 - 2 * t);
     else window.location.href = url;
   });
 })();
+
+
+/* ---------- Projects: horizontal snap scroller (SAG-220) ---------- */
+(() => {
+  document.querySelectorAll("[data-scroller]").forEach((scroller) => {
+    const track = scroller.querySelector(".projects__track");
+    const prev = scroller.querySelector('[data-dir="prev"]');
+    const next = scroller.querySelector('[data-dir="next"]');
+    if (!track) return;
+    // In RTL, scrollLeft runs from 0 (start, right edge) to negative values; sign() makes "next" move towards the end either way.
+    const sign = () => (getComputedStyle(track).direction === "rtl" ? -1 : 1);
+    const step = () => {
+      const card = track.querySelector(".project");
+      return card ? card.getBoundingClientRect().width + parseFloat(getComputedStyle(track).gap || "16") : track.clientWidth * 0.8;
+    };
+    const maxScroll = () => track.scrollWidth - track.clientWidth;
+    const pos = () => Math.abs(track.scrollLeft);
+    const update = () => {
+      if (!prev || !next) return;
+      const atStart = pos() <= 1;
+      const atEnd = pos() >= maxScroll() - 1;
+      prev.disabled = atStart;
+      next.disabled = atEnd;
+      const nav = scroller.querySelector(".projects__nav");
+      if (nav) nav.hidden = maxScroll() <= 1; // everything fits: no arrows
+    };
+    const go = (dir) => track.scrollBy({ left: dir * sign() * step(), behavior: reducedMotion.matches ? "auto" : "smooth" });
+    prev?.addEventListener("click", () => go(-1));
+    next?.addEventListener("click", () => go(1));
+    track.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    track.addEventListener("keydown", (e) => {
+      // Arrow keys follow the visual direction: → always moves right on screen.
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      e.preventDefault();
+      const visual = e.key === "ArrowRight" ? 1 : -1;
+      track.scrollBy({ left: visual * step(), behavior: reducedMotion.matches ? "auto" : "smooth" });
+    });
+    // Mouse drag on fine pointers (touch scrolls natively).
+    let dragging = false, startX = 0, startScroll = 0, moved = false;
+    track.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      dragging = true; moved = false; startX = e.clientX; startScroll = track.scrollLeft;
+      track.setPointerCapture(e.pointerId);
+    });
+    track.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - startX;
+      if (!moved && Math.abs(dx) > 4) { moved = true; track.classList.add("is-dragging"); }
+      if (moved) track.scrollLeft = startScroll - dx;
+    });
+    const end = (e) => {
+      if (!dragging) return;
+      dragging = false;
+      if (track.hasPointerCapture?.(e.pointerId)) track.releasePointerCapture(e.pointerId);
+      if (!moved) return;
+      track.classList.remove("is-dragging"); // snap-type comes back and the browser settles on a card
+      // swallow the click that follows a drag so the card link doesn't open
+      track.addEventListener("click", (ev) => ev.preventDefault(), { capture: true, once: true });
+    };
+    track.addEventListener("pointerup", end);
+    track.addEventListener("pointercancel", end);
+    update();
+  });
+})();

@@ -98,7 +98,9 @@
     "visit": "Visit project",
     "status_soon": "Coming soon",
     "status_closed": "Closed",
-    "case_study": "Read the case study"
+    "case_study": "Read the case study",
+    "prev": "Previous project",
+    "next": "Next project"
   },
   "packages": {
     "eyebrow": "PACKAGES",
