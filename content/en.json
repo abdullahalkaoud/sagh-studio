@@ -2,13 +2,14 @@
   "contact": {
     "sub": "Build your sentence and send it in one click",
     "sentence_start": "I want",
-    "hint": "Tap the highlighted words to change them",
+    "hint": "Pick the project type and timing from the menus, then describe your idea in a line",
     "send": "Send",
     "timing_options": [
       "now",
       "within a month",
       "in 3 months"
     ],
+    "timing_label": "When to start",
     "title_1": "Got an idea?",
     "title_2": "Let's shape it together",
     "wa_idea": "Idea: {idea}",
@@ -23,6 +24,7 @@
       "a mobile app",
       "identity + website"
     ],
+    "type_label": "Project type",
     "reply": "Send your sentence and we reply within 48 hours"
   },
   "nav": {
@@ -98,7 +100,9 @@
     "visit": "Visit project",
     "status_soon": "Coming soon",
     "status_closed": "Closed",
-    "case_study": "Read the case study"
+    "case_study": "Read the case study",
+    "prev": "Previous project",
+    "next": "Next project"
   },
   "packages": {
     "eyebrow": "PACKAGES",

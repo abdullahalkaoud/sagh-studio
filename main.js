@@ -193,12 +193,12 @@ const smooth = (t) => t * t * (3 - 2 * t);
   }
   document.getElementById("year").textContent = new Date().getFullYear();
 
-  // Tap a highlighted word to cycle its options
-  form.querySelectorAll(".token").forEach((token) => {
-    const options = token.dataset.options.split("|");
-    token.addEventListener("click", () => {
-      const next = (options.indexOf(token.textContent.trim()) + 1) % options.length;
-      token.textContent = options[next];
+  // The highlighted words are dropdowns (SAG-220): the options come from content/<lang>.json via data-options.
+  form.querySelectorAll(".token__select").forEach((select) => {
+    const options = select.dataset.options.split("|");
+    select.replaceChildren(...options.map((o) => new Option(o, o)));
+    select.addEventListener("change", () => {
+      const token = select.closest(".token");
       token.classList.remove("is-changed");
       void token.offsetWidth;
       token.classList.add("is-changed");
@@ -217,8 +217,8 @@ const smooth = (t) => t * t * (3 - 2 * t);
     hint.textContent = hintText;
     hint.classList.remove("is-error");
 
-    const type = form.querySelector('[data-token="type"]').textContent.trim();
-    const timing = form.querySelector('[data-token="timing"]').textContent.trim();
+    const type = form.querySelector('[data-token="type"]').value.trim();
+    const timing = form.querySelector('[data-token="timing"]').value.trim();
     // Message parts come from the page language (content/<lang>.json via data-* attributes)
     const fill = (text) => text.replace("{type}", type).replace("{timing}", timing).replace("{idea}", idea);
     const message = [
@@ -234,5 +234,115 @@ const smooth = (t) => t * t * (3 - 2 * t);
     const win = window.open(url, "_blank");
     if (win) win.opener = null;
     else window.location.href = url;
+  });
+})();
+
+
+/* ---------- Projects: endless horizontal snap scroller (SAG-220) ---------- */
+(() => {
+  document.querySelectorAll("[data-scroller]").forEach((scroller) => {
+    const track = scroller.querySelector(".projects__track");
+    const prev = scroller.querySelector('[data-dir="prev"]');
+    const next = scroller.querySelector('[data-dir="next"]');
+    if (!track) return;
+    const originals = [...track.querySelectorAll(".project")];
+    const n = originals.length;
+    if (n < 2) return;
+    // Endless loop: a copy of every card before and after the real ones. When the scroller reaches a copy it
+    // jumps (instantly, invisibly) by one full set, so swiping or the arrows never hit an end.
+    const clone = (card) => {
+      const c = card.cloneNode(true);
+      c.classList.add("project--clone", "is-in");
+      c.setAttribute("aria-hidden", "true");
+      c.querySelectorAll("a, button").forEach((el) => el.setAttribute("tabindex", "-1"));
+      c.querySelectorAll("img[loading]").forEach((img) => img.removeAttribute("loading"));
+      return c;
+    };
+    track.prepend(...originals.map(clone));
+    track.append(...originals.map(clone));
+    const cards = () => [...track.querySelectorAll(".project")];
+    // In RTL, scrollLeft runs from 0 (start, right edge) to negative values; "logical" positions below are
+    // always >= 0 and grow towards the end, whatever the direction.
+    const rtl = () => getComputedStyle(track).direction === "rtl";
+    const logical = () => Math.abs(track.scrollLeft);
+    const setLogical = (x) => { track.scrollLeft = rtl() ? -x : x; };
+    const stride = () => {
+      const all = cards();
+      const a = all[0].getBoundingClientRect(), b = all[1].getBoundingClientRect();
+      return Math.abs(b.left - a.left); // card width + gap
+    };
+    const setWidth = () => stride() * n;
+    // Logical scroll position that centres card i (index in the full, cloned list).
+    const centreOf = (i) => {
+      const all = cards();
+      const c = all[i].getBoundingClientRect(), t = track.getBoundingClientRect();
+      const offset = rtl() ? (t.right - c.right) : (c.left - t.left); // where the card sits now, from the start edge
+      return logical() + offset - (track.clientWidth - c.width) / 2;
+    };
+    let jumping = false;
+    const jumpBy = (delta) => {
+      jumping = true;
+      track.classList.add("is-jumping");
+      setLogical(logical() + delta);
+      // two frames so the browser settles before snapping is switched back on
+      requestAnimationFrame(() => requestAnimationFrame(() => { track.classList.remove("is-jumping"); jumping = false; }));
+    };
+    const normalise = () => {
+      if (jumping) return;
+      const w = setWidth();
+      const x = logical();
+      const centre = x + track.clientWidth / 2;
+      // the real set spans [w, 2w) in logical space (clones before and after); stay inside it
+      if (centre < w) jumpBy(w);
+      else if (centre >= 2 * w) jumpBy(-w);
+    };
+    const smooth = () => (reducedMotion.matches ? "auto" : "smooth");
+    const go = (dir) => {
+      // dir = +1 towards the end (visually: left in RTL, right in LTR)
+      const target = logical() + dir * stride();
+      track.scrollTo({ left: rtl() ? -target : target, behavior: smooth() });
+    };
+    prev?.addEventListener("click", () => go(-1));
+    next?.addEventListener("click", () => go(1));
+    track.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      e.preventDefault();
+      const visual = e.key === "ArrowRight" ? 1 : -1; // → always moves right on screen
+      go(rtl() ? -visual : visual);
+    });
+    // Re-centre on the real set after every settled scroll (scrollend where supported, else a short debounce).
+    let timer = 0;
+    const settled = () => { clearTimeout(timer); timer = setTimeout(normalise, 90); };
+    if ("onscrollend" in window) track.addEventListener("scrollend", normalise);
+    track.addEventListener("scroll", settled, { passive: true });
+    // Mouse drag on fine pointers (touch scrolls natively).
+    let dragging = false, startX = 0, startScroll = 0, moved = false;
+    track.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      dragging = true; moved = false; startX = e.clientX; startScroll = track.scrollLeft;
+      track.setPointerCapture(e.pointerId);
+    });
+    track.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - startX;
+      if (!moved && Math.abs(dx) > 4) { moved = true; track.classList.add("is-dragging"); }
+      if (moved) track.scrollLeft = startScroll - dx;
+    });
+    const end = (e) => {
+      if (!dragging) return;
+      dragging = false;
+      if (track.hasPointerCapture?.(e.pointerId)) track.releasePointerCapture(e.pointerId);
+      if (!moved) return;
+      track.classList.remove("is-dragging"); // snap-type comes back and the browser settles on a card
+      track.addEventListener("click", (ev) => ev.preventDefault(), { capture: true, once: true });
+    };
+    track.addEventListener("pointerup", end);
+    track.addEventListener("pointercancel", end);
+    // Start on the first real card, centred.
+    const init = () => { track.classList.add("is-jumping"); setLogical(centreOf(n)); requestAnimationFrame(() => track.classList.remove("is-jumping")); };
+    init();
+    let w = track.clientWidth;
+    window.addEventListener("resize", () => { if (track.clientWidth !== w) { w = track.clientWidth; init(); } });
+    if (document.fonts?.ready) document.fonts.ready.then(init);
   });
 })();

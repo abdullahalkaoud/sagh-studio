@@ -174,9 +174,9 @@
               data-idea="{{contact.wa_idea}}">
           <p class="builder__sentence">
             {{contact.sentence_start}}
-            <button type="button" class="token" data-token="type" data-options="{{contact.type_options|pipe}}">{{contact.type_options.0}}</button>
+            <span class="token"><select class="token__select" name="type" data-token="type" data-options="{{contact.type_options|pipe}}" aria-label="{{contact.type_label}}"><option>{{contact.type_options.0}}</option></select></span>
             {{contact.sentence_middle}}
-            <button type="button" class="token" data-token="timing" data-options="{{contact.timing_options|pipe}}">{{contact.timing_options.0}}</button>
+            <span class="token"><select class="token__select" name="timing" data-token="timing" data-options="{{contact.timing_options|pipe}}" aria-label="{{contact.timing_label}}"><option>{{contact.timing_options.0}}</option></select></span>
           </p>
           <div class="builder__row">
             <label class="sr-only" for="idea">{{contact.placeholder}}</label>

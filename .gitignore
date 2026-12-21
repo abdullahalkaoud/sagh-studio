@@ -6,3 +6,6 @@ node_modules/
 
 # Client briefs and concepts (personal data, card SAG-29): stay on this PC
 clients/
+
+# wrangler local cache (account id, preview state)
+.wrangler/

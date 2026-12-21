@@ -1,7 +1,8 @@
 // Builds the static site into dist/ (no dependencies; Cloudflare Workers Builds runs `node build.js`).
 //   src/index.html + content/ar.json → dist/index.html
 //   src/index.html + content/en.json → dist/en/index.html
-//   content/projects.json            → the project cards (in place of <!--PROJECTS--> in the template)
+//   content/projects.json            → the project cards (in place of <!--PROJECTS--> in the template), in a
+//                                       horizontal snap-scrolling track with prev/next arrows (SAG-220)
 //   content/packages.json            → the packages + care plan section (in place of <!--PACKAGES-->)
 //   content/work/<slug>.json + src/work/index.html → case study pages at /work/<slug> and /en/work/<slug>
 //   SEO: canonical, hreflang, og/twitter, JSON-LD in the built pages; dist/sitemap.xml and dist/robots.txt
@@ -102,7 +103,13 @@ function renderProjects(projects, section, lang) {
           <h2 id="projectsTitle" class="section-title">${escape(section.title)}</h2>
           <p class="section-sub">${escape(section.text)}</p>
         </div>
-        <div class="projects__grid">${cards}
+        <div class="projects__scroller" data-scroller>
+          <div class="projects__nav" aria-hidden="true">
+            <button type="button" class="projects__arrow" data-dir="prev" aria-label="${escape(section.prev || "")}" tabindex="-1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+            <button type="button" class="projects__arrow" data-dir="next" aria-label="${escape(section.next || "")}" tabindex="-1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+          </div>
+          <div class="projects__track" role="region" aria-label="${escape(section.title)}" tabindex="0">${cards}
+          </div>
         </div>
       </div>
     </section>`;
