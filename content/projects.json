@@ -28,14 +28,17 @@
       "year": "2026"
     },
     {
-      "status": "soon",
+      "summary_en": "Salaries, advances, documents and reminders for every worker in your home. A private family record",
+      "summary_ar": "رواتب وسلف ومتابعه وثائق وتذكيرات، لكل عامل في بيتك. سجل خاص بالأسرة",
+      "category_en": "IOS + Android App",
       "image_fit": "cover",
-      "title_ar": "سلاماتا - رتب أمور عمالتك",
+      "url": "https://salamata.app/",
       "title_en": "Salamata",
       "category_ar": "تطبيق IOS + Android",
-      "category_en": "IOS + Android App",
-      "url": "https://salamata.app/",
-      "image": "/assets/uploads/سلاماتا.png"
+      "status": "soon",
+      "title_ar": "سلاماتا - رتب أمور عمالتك",
+      "image": "/assets/uploads/سلاماتا.png",
+      "year": "2026"
     },
     {
       "summary_en": "Home gym app with variety of workouts, competitions, and check-in and check-out system",
