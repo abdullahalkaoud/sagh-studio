@@ -10,9 +10,9 @@
       "category_ar": "تطبيق IOS + Android",
       "status": "live",
       "title_ar": "برين ميمو",
+      "case_study": "brain-memo",
       "image": "/assets/uploads/brain-memo.webp",
-      "year": "2026",
-      "case_study": "brain-memo"
+      "year": "2026"
     },
     {
       "summary_en": "Share any link to Hafiztha and it is saved. Sort it by type and tag, then find it with your own words. First-time subscribers try Plus free for 7 days.",
@@ -28,18 +28,14 @@
       "year": "2026"
     },
     {
-      "summary_en": "Brand identity and website for a podcast that analyses the financial market",
-      "image_bg": "#14161a",
-      "summary_ar": "هوية بصرية وموقع إلكتروني لبودكاست يحلّل سوق المال",
-      "category_en": "Podcast",
+      "status": "soon",
       "image_fit": "cover",
-      "url": "https://www.hetaan.com",
-      "title_en": "Hetaan",
-      "category_ar": "بودكاست",
-      "status": "live",
-      "title_ar": "حيتان",
-      "image": "/assets/projects/hetaan.webp",
-      "year": "2025"
+      "title_ar": "سلاماتا - رتب أمور عمالتك",
+      "title_en": "Salamata",
+      "category_ar": "تطبيق IOS + Android",
+      "category_en": "IOS + Android App",
+      "url": "https://salamata.app/",
+      "image": "/assets/uploads/سلاماتا.png"
     },
     {
       "summary_en": "Home gym app with variety of workouts, competitions, and check-in and check-out system",
@@ -53,6 +49,20 @@
       "title_ar": "جيملي",
       "image": "/assets/uploads/gymly-app-mockup.webp",
       "year": "2026"
+    },
+    {
+      "summary_en": "Brand identity and website for a podcast that analyses the financial market",
+      "image_bg": "#14161a",
+      "summary_ar": "هوية بصرية وموقع إلكتروني لبودكاست يحلّل سوق المال",
+      "category_en": "Podcast",
+      "image_fit": "cover",
+      "url": "https://www.hetaan.com",
+      "title_en": "Hetaan",
+      "category_ar": "بودكاست",
+      "status": "live",
+      "title_ar": "حيتان",
+      "image": "/assets/projects/hetaan.webp",
+      "year": "2025"
     },
     {
       "summary_en": "An online store for healthy, natural snacks",
