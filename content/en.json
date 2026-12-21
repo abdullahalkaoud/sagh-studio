@@ -2,7 +2,7 @@
   "contact": {
     "sub": "Build your sentence and send it in one click",
     "sentence_start": "I want",
-    "hint": "Tap the highlighted words to change them",
+    "hint": "Pick the project type and timing from the menus, then describe your idea in a line",
     "send": "Send",
     "timing_options": [
       "now",
