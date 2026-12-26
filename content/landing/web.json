@@ -1,0 +1,46 @@
+{
+  "_help": "Landing page /web (SAG-239). No price on this page on purpose (no published website package yet): packages is empty and price_note shows instead.",
+  "service": "website",
+  "packages": [],
+  "projects": ["حيتان", "سناكشيز"],
+  "ar": {
+    "meta_title": "تصميم وبناء موقع إلكتروني | صاغ",
+    "meta_description": "نصمم ونبني موقعك بسيطاً وسريعاً ومتجاوباً مع الجوال. اطلب عرضاً مكتوباً خلال 48 ساعة.",
+    "h1": "نصمم ونبني موقعك",
+    "sub": "مواقع بسيطة وسريعة ومتجاوبة مع الجوال، تحوّل زوارك لعملاء",
+    "bullets_title": "وش تاخذ",
+    "bullets": [
+      "موقع بسيط وسريع ومتجاوب، تستخدمه بسهولة",
+      "من الهوية للموقع من فريق واحد، فيطلع متناسق",
+      "موقع جاهز للإطلاق"
+    ],
+    "packages_title": "السعر",
+    "price_note": "نعطيك عرضاً مكتوباً بعد ما نستلم موجز مشروعك، وصالح 14 يوم.",
+    "faq": [
+      { "q": "متى أعرف السعر؟", "a": "بعد الموجز، والعرض مكتوب وصالح 14 يوم." },
+      { "q": "وش على العميل؟", "a": "الدومين والاستضافة." },
+      { "q": "كم أنتظر الرد؟", "a": "خلال 48 ساعة." }
+    ],
+    "closing": "عندك مشروع يحتاج موقع؟"
+  },
+  "en": {
+    "meta_title": "Website design and development | Sagh",
+    "meta_description": "We design and build your website: simple, fast and mobile-friendly. Ask for a written quote within 48 hours.",
+    "h1": "We design and build your website",
+    "sub": "Simple, fast, mobile-friendly websites that turn your visitors into customers",
+    "bullets_title": "What you get",
+    "bullets": [
+      "A simple, fast, responsive website that is easy to use",
+      "From identity to website by one team, so it all fits together",
+      "A website ready to launch"
+    ],
+    "packages_title": "Price",
+    "price_note": "We give you a written quote after we receive your project brief, valid for 14 days.",
+    "faq": [
+      { "q": "When do I know the price?", "a": "After the brief. The quote is written and valid for 14 days." },
+      { "q": "What is on the client?", "a": "The domain and hosting." },
+      { "q": "How long until you reply?", "a": "Within 48 hours." }
+    ],
+    "closing": "Have a project that needs a website?"
+  }
+}

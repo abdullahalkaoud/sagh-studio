@@ -56,7 +56,7 @@ function render(template, data, lang) {
 
 // Project cards. Each item carries both languages (title_ar / title_en, …); shared fields
 // (year, url, image) are written once. An empty list removes the whole section.
-function renderProjects(projects, section, lang) {
+function renderProjects(projects, section, lang, cardsOnly = false) {
   if (!projects.length) return "";
   const color = (c) => (/^#[0-9a-f]{3,8}$/i.test(c || "") ? c : "#f4f2ee");
   const cards = projects.map((p, i) => {
@@ -95,6 +95,7 @@ function renderProjects(projects, section, lang) {
             </div>
           </article>`;
   }).join("");
+  if (cardsOnly) return cards;   // landing pages (SAG-239) lay the same cards out in a plain grid
   return `
     <section class="projects" id="work" aria-labelledby="projectsTitle">
       <div class="container">
@@ -168,7 +169,7 @@ const PACKAGE_IDS = Object.keys(PACKAGE_SERVICE);
 const packageHref = (id, lang) => `${lang === "ar" ? "" : "/en"}/brief/?service=${PACKAGE_SERVICE[id]}&package=${id}`;
 // Western digits in both languages: Arabic-Indic digits render small in Alexandria (seen in the PDFs and on the cards).
 const money = (n) => new Intl.NumberFormat("en-US").format(n);
-function renderPackages(pk, section, lang, waNumber) {
+function renderPackages(pk, section, lang, waNumber, cardsOnly = false) {
   const items = pk.items || [];
   if (!items.length) return "";
   const pick = (o, field) => o[`${field}_${lang}`] || "";
@@ -199,6 +200,7 @@ function renderPackages(pk, section, lang, waNumber) {
             </div>
           </article>`;
   }).join("");
+  if (cardsOnly) return cards;   // landing pages (SAG-239): the cards only, in their own section
   const care = pk.care;
   const careHtml = care && pick(care, "title") ? `
         <div class="care reveal">
@@ -387,6 +389,134 @@ for (const [slug, cs] of Object.entries(caseStudies)) {
     fs.writeFileSync(out, withHead(withGtm(html, lang), head));
     sitemapUrls.push([pagePath, altPath]);
     console.log(`built ${path.relative(root, out)}`);
+  }
+}
+
+// Google Ads landing pages (card SAG-239): src/landing/index.html + content/landing/<slug>.json → /apps/, /web/,
+// /identity/ and /en/<slug>/. Texts: marketing/google-ads-plan/landing-copy.md. One goal (the brief), logo only in
+// the header, package cards and project cards reused from the home renderers (cardsOnly), FAQ in <details>.
+// Only consent.js is loaded (main.js expects the home page's hero/statement/contact and is not needed here).
+{
+  const landingTemplate = fs.readFileSync(path.join(root, "src/landing/index.html"), "utf8");
+  const landingDir = path.join(root, "content/landing");
+  const slugs = fs.readdirSync(landingDir).filter((f) => /^[a-z]+\.json$/.test(f)).map((f) => f.replace(/\.json$/, "")).sort();
+  // Words of the template that are not in content/<lang>.json. types: which contact.type_options entry this page's
+  // WhatsApp link fills into the site's sentence («أبي تطبيق جوال ونبدأ الحين.»).
+  const L = {
+    ar: { faq: "أسئلة شائعة", all_work: "كل الأعمال", wa: "أو كلمنا على واتساب", types: { apps: 2, web: 1, identity: 0 } },
+    en: { faq: "Common questions", all_work: "All work", wa: "Or message us on WhatsApp", types: { apps: 2, web: 1, identity: 0 } },
+  };
+  const check = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" /></svg>';
+  const briefServices = ["identity", "website", "store", "app", "uiux", "social", "other"];   // src/brief/index.html
+  for (const slug of slugs) {
+    const where = `content/landing/${slug}.json`;
+    const page = JSON.parse(fs.readFileSync(path.join(landingDir, `${slug}.json`), "utf8"));
+    if (!briefServices.includes(page.service)) throw new Error(`${where}: service must be one of ${briefServices.join(", ")}`);
+    const pkgItems = (page.packages || []).map((id) => {
+      const it = (packages.items || []).find((x) => x.id === id);
+      if (!it) throw new Error(`${where}: package "${id}" is not in content/packages.json`);
+      return it;
+    });
+    const projItems = (page.projects || []).map((title) => {
+      const p = projects.find((x) => x.title_ar === title);
+      if (!p) throw new Error(`${where}: project "${title}" is not in content/projects.json (match title_ar exactly)`);
+      return p;
+    });
+    for (const [lang, opts] of Object.entries(languages)) {
+      const content = JSON.parse(fs.readFileSync(path.join(root, `content/${lang}.json`), "utf8"));
+      const t = page[lang];
+      if (!t) throw new Error(`${where}: missing "${lang}"`);
+      const need = (k) => { if (t[k] == null || t[k] === "") throw new Error(`${where} (${lang}): missing "${k}"`); return t[k]; };
+      const en = lang === "en", pre = en ? "/en" : "";
+      const pagePath = `${pre}/${slug}/`, altPath = `${en ? "" : "/en"}/${slug}/`, homeHref = en ? "/en/" : "/";
+      const briefHref = `${pre}/brief/?service=${page.service}&ref=landing_${slug}`;
+      const strip = (html) => html.replace(/ reveal"/g, '"');   // no main.js here → no scroll-reveal
+      const section = (cls, inner, labelledby) => `
+    <section class="${cls}"${labelledby ? ` aria-labelledby="${labelledby}"` : ""}>
+      <div class="container">${inner}
+      </div>
+    </section>`;
+      // «وش تاخذ»
+      const bullets = (t.bullets || []).filter(Boolean);
+      const bulletsHtml = bullets.length ? section("landing__bullets", `
+        <h2 id="landingBulletsTitle" class="landing__h2">${escape(need("bullets_title"))}</h2>
+        <ul class="pkg__list landing__list">${bullets.map((b) => `<li>${check}<span>${escape(b)}</span></li>`).join("")}</ul>`, "landingBulletsTitle") : "";
+      // packages (or, on /web, the written-quote line and no price at all)
+      const pk = lookup(content, "packages", lang);
+      let packagesInner = `
+        <div class="section-head"><h2 id="landingPackagesTitle" class="section-title">${escape(need("packages_title"))}</h2></div>`;
+      if (pkgItems.length) {
+        const cards = strip(renderPackages({ items: pkgItems }, pk, lang, waNumber, true)).replace(/data-cta="package_/g, 'data-cta="landing_pkg_');
+        packagesInner += `
+        <div class="pkg-grid landing__grid" data-count="${pkgItems.length}">${cards}
+        </div>
+        <p class="packages__foot">${escape(pk.footnote)}</p>`;
+      } else {
+        packagesInner += `
+        <p class="landing__quote">${escape(need("price_note"))}</p>`;
+      }
+      const packagesHtml = section("packages landing__packages", packagesInner, "landingPackagesTitle");
+      // «أعمالنا»: the named projects as plain cards + «كل الأعمال» → home #work
+      const pj = lookup(content, "projects", lang);
+      const workHtml = projItems.length ? section("landing__work", `
+        <div class="section-head"><h2 id="landingWorkTitle" class="section-title">${escape(pj.eyebrow.trim())}</h2></div>
+        <div class="landing__grid landing__grid--work" data-count="${projItems.length}">${strip(renderProjects(projItems, pj, lang, true))}
+        </div>
+        <p class="landing__more"><a class="project__link" href="${homeHref}#work" data-cta="landing_all_work">${escape(L[lang].all_work)}</a></p>`, "landingWorkTitle") : "";
+      // FAQ: <details>, plus FAQPage JSON-LD
+      const faq = (t.faq || []).filter((f) => f && f.q && f.a);
+      const faqHtml = faq.length ? section("landing__faq", `
+        <h2 id="landingFaqTitle" class="landing__h2">${escape(L[lang].faq)}</h2>
+        <div class="landing__faq-list">${faq.map((f) => `
+          <details class="landing__q"><summary>${escape(f.q)}</summary><p>${escape(f.a)}</p></details>`).join("")}
+        </div>`, "landingFaqTitle") : "";
+      // WhatsApp: the site's own sentence, with this page's project type and «الحين»
+      const c = content.contact;
+      const typeIdx = L[lang].types[slug] == null ? 0 : L[lang].types[slug];
+      const waText = `${c.wa_greeting}\n${c.wa_sentence.replace("{type}", c.type_options[typeIdx]).replace("{timing}", c.timing_options[0])}`;
+      const data = {
+        lang, dir: opts.dir, title: need("meta_title"), description: need("meta_description"),
+        h1: need("h1"), sub: need("sub"), closing: need("closing"),
+        bullets: bulletsHtml, packages: packagesHtml, work: workHtml, faq: faqHtml,
+        brief_href: briefHref, cta: lookup(content, "nav.cta", lang), reply: lookup(content, "hero.reply", lang),
+        wa_href: `https://wa.me/${waNumber}?text=${encodeURIComponent(waText)}`, wa_text: L[lang].wa,
+        approach_eyebrow: lookup(content, "approach.eyebrow", lang), approach_title: lookup(content, "approach.title", lang),
+        step_1_title: lookup(content, "approach.step_1.title", lang), step_1_text: lookup(content, "approach.step_1.text", lang),
+        step_2_title: lookup(content, "approach.step_2.title", lang), step_2_text: lookup(content, "approach.step_2.text", lang),
+        step_3_title: lookup(content, "approach.step_3.title", lang), step_3_text: lookup(content, "approach.step_3.text", lang),
+        home_href: homeHref, home_aria: opts.a11y.home,
+        alt_href: altPath, alt_lang: opts.alt_lang, switch_aria: opts.a11y.switch, switch_text: lookup(content, "nav.lang", lang),
+        rights: lookup(content, "footer.rights", lang), year: String(new Date().getFullYear()),
+        privacy_href: privacyHref(lang), privacy_label: privacyLabel[lang],
+      };
+      const html = arEyebrows(landingTemplate.replace(/\{\{(=?)(\w+)\}\}/g, (_, raw, key) => {
+        if (data[key] == null) throw new Error(`src/landing/index.html: no value for "${key}" (${where} ${lang})`);
+        if (!raw && data[key] === "") throw new Error(`src/landing/index.html: empty value for "${key}" (${where} ${lang})`);
+        return raw ? data[key] : escape(data[key]);
+      }));
+      const org = { "@type": "Organization", "@id": abs("/#organization"), name: en ? "Sagh" : "صاغ", legalName: LEGAL_NAME, url: abs("/") };
+      const service = {
+        "@context": "https://schema.org", "@type": "Service", name: t.h1, description: t.meta_description, url: abs(pagePath), inLanguage: lang,
+        provider: org, areaServed: { "@type": "Country", name: "Saudi Arabia" },
+      };
+      if (pkgItems.length) service.offers = pkgItems.map((it) => ({
+        "@type": "Offer", name: it[`name_${lang}`], url: abs(packageHref(it.id, lang)),
+        priceSpecification: it.price_from
+          ? { "@type": "PriceSpecification", minPrice: Number(it.price), priceCurrency: "SAR" }
+          : { "@type": "PriceSpecification", price: Number(it.price), priceCurrency: "SAR" },
+      }));
+      const ld = [jsonLd(service)];
+      if (faq.length) ld.push(jsonLd({
+        "@context": "https://schema.org", "@type": "FAQPage",
+        mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+      }));
+      const head = seoHead({ path: pagePath, alt: altPath, lang, title: t.meta_title, description: t.meta_description }) + "\n  " + ld.join("\n  ");
+      const out = path.join(dist, pagePath.replace(/^\//, ""), "index.html");
+      fs.mkdirSync(path.dirname(out), { recursive: true });
+      fs.writeFileSync(out, withHead(withGtm(html, lang), head));
+      sitemapUrls.push([pagePath, altPath]);
+      console.log(`built ${path.relative(root, out)}`);
+    }
   }
 }
 

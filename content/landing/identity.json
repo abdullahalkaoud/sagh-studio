@@ -1,0 +1,28 @@
+{
+  "_help": "Landing page /identity (SAG-239). Built, not advertised. The copy has no bullets/FAQ for this page: bullets come from the package card; faq is empty (section hidden).",
+  "service": "identity",
+  "packages": ["identity"],
+  "projects": ["حيتان", "سناكشيز"],
+  "ar": {
+    "meta_title": "تصميم شعار وهوية بصرية | صاغ",
+    "meta_description": "شعار ونظام بصري كامل لمشروعك من 999 ريال، وتسليم 4–7 أيام.",
+    "h1": "نصمم هوية مشروعك من أول يوم",
+    "sub": "شعار ونظام بصري كامل",
+    "bullets_title": "",
+    "bullets": [],
+    "packages_title": "الباقة",
+    "faq": [],
+    "closing": "مشروعك يحتاج هوية؟"
+  },
+  "en": {
+    "meta_title": "Logo and brand identity design | Sagh",
+    "meta_description": "A logo and a full visual system for your project from SAR 999, delivered in 4–7 days.",
+    "h1": "We design your project's identity from day one",
+    "sub": "A logo and a full visual system",
+    "bullets_title": "",
+    "bullets": [],
+    "packages_title": "The package",
+    "faq": [],
+    "closing": "Does your project need an identity?"
+  }
+}
