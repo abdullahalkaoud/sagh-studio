@@ -4,19 +4,26 @@
  * The <head> snippet written by build.js (from src/gtm.json) runs first: it sets Google Consent Mode v2 to
  * "denied" for ad_storage, analytics_storage, ad_user_data and ad_personalization, and defines SAGH_GTM.load().
  * Nothing is requested from Google until load() runs: on page load when a stored "granted" choice exists,
- * or at the moment the visitor presses «أوافق». The three advertising signals stay "denied" always.
+ * or at the moment the visitor presses «أوافق». The three advertising signals stay "denied" always, UNLESS
+ * ads_measurement is true in src/gtm.json (card SAG-239, Google Ads trial): then «أوافق» also grants ad_storage and
+ * ad_user_data (ad_personalization never), and the landing link's ?gclid= is kept first-party (localStorage
+ * sagh_gclid, 90 days) only while consent is "granted", for the brief's hidden gclid field. Declining clears it.
+ * TODO(SAG-239 Legal): when Legal's v2.0 bar text lands (legal/privacy/cookie-banner.md), replace T.ar.text and
+ * T.en.text below, raise consent_version to 3 in src/gtm.json and set ads_measurement true there.
  * This file adds:
  *   1. the consent bar (Arabic / English from <html lang>), with «أوافق» and «أرفض» in the same weight;
  *   2. "Cookie settings" buttons ([data-cookie-settings]) that reopen the bar at any time;
- *   3. window.saghTrack(event, params): the ONLY way the site pushes events to the dataLayer.
+ *   3. window.saghTrack(event, params): the ONLY way the site pushes events to the dataLayer;
+ *   4. window.saghGclid(): the stored gclid, or "" (always "" when ads_measurement is off or consent is not granted).
  * Wording: legal/privacy/cookie-banner.md (Legal). If the text or the tools change, raise "consent_version"
  * in src/gtm.json so visitors are asked again.
  *
- * Events (all carry lang "ar" | "en" and page_type "home" | "brief" | "privacy" | "case_study"):
+ * Events (all carry lang "ar" | "en" and page_type "home" | "brief" | "privacy" | "case_study" |
+ * "landing_apps" | "landing_web" | "landing_identity"):
  *   whatsapp_click  wa_source: fab | phone_pill | contact_form | brief_retry | link
  *   cta_click       cta_name: the element's data-cta value (e.g. nav_contact, project_app_store)
  *   brief_start     first move from the brief's intro to question 1
- *   brief_submit    the brief was validated and handed to WhatsApp
+ *   brief_submit    the brief was validated, the sheet copy sent and WhatsApp opened (success path only)
  *   sagh_consent    consent_state: granted | denied (on every page once a choice exists, and when it changes)
  * Events wait in the dataLayer; Google only receives them if GTM was loaded, i.e. after consent.
  * No personal data: saghTrack keeps only the parameters listed in ALLOWED, and only short code-like values
@@ -27,17 +34,22 @@
   var KEY = "sagh_consent";          // localStorage: {"v":<consent_version>,"choice":"granted"|"denied","at":"<ISO date>"}
   var doc = document, html = doc.documentElement;
   var lang = html.lang === "en" ? "en" : "ar";
-  var pageType = /\/brief\/?$/.test(location.pathname) ? "brief" : /\/privacy\/?$/.test(location.pathname) ? "privacy" : /\/work\//.test(location.pathname) ? "case_study" : "home";
+  var path = location.pathname.replace(/^\/en(?=\/|$)/, "");   // "/en/apps/" and "/apps/" are the same page type
+  var landing = /^\/(apps|web|identity)\/?$/.exec(path);
+  var pageType = landing ? "landing_" + landing[1] : /\/brief\/?$/.test(path) ? "brief" : /\/privacy\/?$/.test(path) ? "privacy" : /\/work\//.test(path) ? "case_study" : "home";
   var cfg = window.SAGH_GTM || null;  // set by the <head> snippet; null when GTM is off in src/gtm.json
+  var ads = !!(cfg && cfg.ads);       // ads_measurement in src/gtm.json (card SAG-239)
 
   var T = {
     ar: {
       label: "موافقة الكوكيز",
+      // TODO(SAG-239 Legal): replace with Legal's v2.0 AR bar text (analytics + ad measurement) when delivered.
       text: "نستخدم كوكيز Google Analytics عشان نعرف كيف يُستخدم الموقع ونحسّنه، وبياناتها تُعالج خارج المملكة. ما تشتغل إلا إذا وافقت.",
       privacy: "سياسة الخصوصية", accept: "أوافق", reject: "أرفض", settings: "إعدادات الكوكيز", more: "التفاصيل",
     },
     en: {
       label: "Cookie consent",
+      // TODO(SAG-239 Legal): replace with Legal's v2.0 EN bar text (analytics + ad measurement) when delivered.
       text: "We use Google Analytics cookies to see how the site is used and improve it. The data is processed outside Saudi Arabia. They only run if you accept.",
       privacy: "Privacy policy", accept: "Accept", reject: "Decline", settings: "Cookie settings", more: "Details",
     },
@@ -58,6 +70,33 @@
     window.dataLayer.push(out);
   }
   window.saghTrack = track;
+
+  /* ---------- Google click id (card SAG-239), first-party and consent-gated ---------- */
+  // ?gclid= (or gbraid / wbraid) arrives on the landing page; the brief is a later page, so the id is kept in
+  // localStorage for 90 days, but ONLY while ads_measurement is on and the visitor's choice is "granted".
+  // The URL is never changed. Nothing is stored on "denied", and a later "denied" removes it.
+  var GCLID_KEY = "sagh_gclid", GCLID_DAYS = 90, GCLID_RE = /^[A-Za-z0-9_-]{1,100}$/;
+  var urlClick = (function () {
+    try {
+      var q = new URLSearchParams(location.search), kinds = ["gclid", "gbraid", "wbraid"];
+      for (var i = 0; i < kinds.length; i++) { var v = q.get(kinds[i]); if (v && GCLID_RE.test(v)) return { id: v, kind: kinds[i] }; }
+    } catch (err) { /* old browser: no URLSearchParams */ }
+    return null;
+  })();
+  function readGclid() {
+    try {
+      var g = JSON.parse(localStorage.getItem(GCLID_KEY) || "null");
+      if (!g || !GCLID_RE.test(String(g.id)) || Date.now() - Date.parse(g.at) > GCLID_DAYS * 864e5) return "";
+      return String(g.id);
+    } catch (err) { return ""; }
+  }
+  function storeGclid() {   // called only once consent is "granted"
+    if (!ads || !urlClick) return;
+    try { localStorage.setItem(GCLID_KEY, JSON.stringify({ id: urlClick.id, kind: urlClick.kind, at: new Date().toISOString() })); } catch (err) { /* private mode */ }
+  }
+  function dropGclid() { try { localStorage.removeItem(GCLID_KEY); } catch (err) { /* nothing to remove */ } }
+  var consentGranted = false;   // set below from the stored or just-made choice
+  window.saghGclid = function () { return ads && consentGranted ? readGclid() : ""; };
 
   // One listener for every link and button: [data-cta] → cta_click; a WhatsApp link → whatsapp_click.
   // Only the data-* code is read, never the link's URL or text (a wa.me link can carry the visitor's answers).
@@ -84,22 +123,26 @@
   function save(choice) {
     try { localStorage.setItem(KEY, JSON.stringify({ v: cfg.v, choice: choice, at: new Date().toISOString() })); } catch (err) { /* private mode: asked again next visit */ }
   }
-  // Removes Google Analytics cookies (_ga, _ga_<ID>) left by an earlier "accept".
+  // Removes Google Analytics cookies (_ga, _ga_<ID>) and, with ads_measurement, Google Ads ones (_gcl_*) left by an earlier "accept".
   function dropAnalyticsCookies() {
     try {
       var parts = location.hostname.split("."), domains = [""];
       for (var i = 0; i < parts.length - 1; i++) domains.push("; domain=." + parts.slice(i).join("."));
       doc.cookie.split(";").forEach(function (c) {
         var name = c.split("=")[0].trim();
-        if (!/^_ga(_|$)/.test(name)) return;
+        if (!/^_ga(_|$)/.test(name) && !/^_gcl_/.test(name)) return;
         domains.forEach(function (d) { doc.cookie = name + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/" + d; });
       });
     } catch (err) { /* nothing to remove */ }
   }
   function apply(choice) {
-    if (choice === "granted") cfg.load();   // analytics_storage → granted, then the GTM loader (once)
-    else { gtag("consent", "update", { analytics_storage: "denied" }); dropAnalyticsCookies(); }
-    track("sagh_consent", { consent_state: choice === "granted" ? "granted" : "denied" });
+    consentGranted = choice === "granted";
+    if (consentGranted) { cfg.load(); storeGclid(); }   // analytics_storage (+ ads signals when ads_measurement) → granted, then the GTM loader (once)
+    else {
+      gtag("consent", "update", ads ? { analytics_storage: "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" } : { analytics_storage: "denied" });
+      dropAnalyticsCookies(); dropGclid();
+    }
+    track("sagh_consent", { consent_state: consentGranted ? "granted" : "denied" });
   }
 
   /* ---------- the bar ---------- */
@@ -187,6 +230,9 @@
       b.addEventListener("click", function () { open(b); });
     });
     var choice = read();
+    consentGranted = choice === "granted";
+    if (consentGranted) storeGclid();   // a new ?gclid= on this visit, consent already given
+    else if (!ads) dropGclid();         // switch turned off later: forget any id kept before
     if (choice) track("sagh_consent", { consent_state: choice });   // "granted" was already applied by the <head> snippet
     else open(null);
   }

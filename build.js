@@ -232,7 +232,8 @@ function renderPackages(pk, section, lang, waNumber, cardsOnly = false) {
 // src/gtm.json; container_id empty = off. The snippet goes at the top of <head> in every template (<!--GTM_HEAD-->).
 // Consent mode "basic": the snippet only sets the defaults (all four denied) and DEFINES the loader. Nothing is
 // requested from Google until SAGH_GTM.load() runs: here when a stored "granted" choice exists, or from consent.js
-// when the visitor presses «أوافق». load() grants analytics_storage only; the three advertising signals stay denied.
+// when the visitor presses «أوافق». load() grants analytics_storage (plus ad_storage and ad_user_data when ads_measurement
+// is on in src/gtm.json, card SAG-239); ad_personalization stays denied always.
 // No <noscript> iframe: it would call Google before any choice. admin/ is copied as-is and never gets GTM.
 const gtm = JSON.parse(fs.readFileSync(path.join(root, "src/gtm.json"), "utf8"));
 const gtmId = String(gtm.container_id || "").trim();
@@ -240,6 +241,13 @@ if (gtmId && !/^GTM-[A-Z0-9]{4,12}$/.test(gtmId)) throw new Error('src/gtm.json:
 const consentVersion = Number(gtm.consent_version), consentDays = Number(gtm.consent_days);
 if (gtmId && !(Number.isInteger(consentVersion) && consentVersion > 0 && Number.isInteger(consentDays) && consentDays > 0))
   throw new Error("src/gtm.json: consent_version and consent_days must be whole numbers above 0");
+// Google Ads conversion measurement (card SAG-239): the ONE switch is ads_measurement in src/gtm.json. false = analytics
+// only, exactly as before. true = «accept» also grants ad_storage + ad_user_data (never ad_personalization) and
+// consent.js keeps the landing link's gclid first-party for the brief. consent.js reads it as SAGH_GTM.ads.
+// TODO(SAG-239 Legal): flip ads_measurement to true only together with Legal's new bar text (legal/privacy/cookie-banner.md
+// v2.0, wired in consent.js T.ar/T.en) and consent_version 3, so every visitor is asked again.
+if (gtm.ads_measurement !== undefined && typeof gtm.ads_measurement !== "boolean") throw new Error("src/gtm.json: ads_measurement must be true or false");
+const adsMeasurement = gtm.ads_measurement === true;
 // Where "Privacy policy" links go, per language. Used by the consent bar, the footers and the brief.
 const privacyLabel = { ar: "سياسة الخصوصية", en: "Privacy policy" };
 const privacyHref = (lang) => {
@@ -253,8 +261,8 @@ function gtmHead(lang) {
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
 gtag("consent","default",{ad_storage:"denied",analytics_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});
 gtag("set","ads_data_redaction",true);
-window.SAGH_GTM={id:${JSON.stringify(gtmId)},privacy:${JSON.stringify(privacyHref(lang))},v:${consentVersion},days:${consentDays},on:false,load:function(){
-gtag("consent","update",{analytics_storage:"granted"});if(this.on)return;this.on=true;
+window.SAGH_GTM={id:${JSON.stringify(gtmId)},privacy:${JSON.stringify(privacyHref(lang))},v:${consentVersion},days:${consentDays},ads:${adsMeasurement},on:false,load:function(){
+gtag("consent","update",${adsMeasurement ? '{analytics_storage:"granted",ad_storage:"granted",ad_user_data:"granted",ad_personalization:"denied"}' : '{analytics_storage:"granted"}'});if(this.on)return;this.on=true;
 (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',this.id);}};
 try{(function(c,g){if(c&&c.v===g.v&&c.choice==="granted"&&Date.now()-Date.parse(c.at)<g.days*864e5)g.load();})(JSON.parse(localStorage.getItem("sagh_consent")||"null"),SAGH_GTM);}catch(e){}
 </script>`;
@@ -263,7 +271,7 @@ const withGtm = (html, lang) => {
   if (html.split("<!--GTM_HEAD-->").length !== 2) throw new Error(`template for "${lang}" must contain <!--GTM_HEAD--> exactly once`);
   return html.replace("<!--GTM_HEAD-->", () => gtmHead(lang));
 };
-console.log(`Google Tag Manager: ${gtmId ? gtmId + " (loads after consent only)" : "off"}`);
+console.log(`Google Tag Manager: ${gtmId ? gtmId + " (loads after consent only)" + (adsMeasurement ? ", Google Ads measurement ON (ad_storage + ad_user_data after consent, gclid kept)" : ", analytics only (ads_measurement off)") : "off"}`);
 
 // Privacy notice: a small Markdown subset (what Legal's text uses) → HTML. Everything is escaped first.
 function markdown(md, file) {
