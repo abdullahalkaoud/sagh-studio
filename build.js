@@ -244,10 +244,13 @@ if (gtmId && !(Number.isInteger(consentVersion) && consentVersion > 0 && Number.
 // Google Ads conversion measurement (card SAG-239): the ONE switch is ads_measurement in src/gtm.json. false = analytics
 // only, exactly as before. true = «accept» also grants ad_storage + ad_user_data (never ad_personalization) and
 // consent.js keeps the landing link's gclid first-party for the brief. consent.js reads it as SAGH_GTM.ads.
-// TODO(SAG-239 Legal): flip ads_measurement to true only together with Legal's new bar text (legal/privacy/cookie-banner.md
-// v2.0, wired in consent.js T.ar/T.en) and consent_version 3, so every visitor is asked again.
+// With true, consent.js shows Legal's v2.0 bar (legal/privacy/cookie-banner.md: a choice per purpose) and load() takes
+// the per-purpose state {analytics, ads}; the stored choice is {v, analytics, ads, at} and must carry consent_version ≥ 3,
+// so every visitor who answered the v1 bar (v2 record, {v, choice, at}) is asked again.
 if (gtm.ads_measurement !== undefined && typeof gtm.ads_measurement !== "boolean") throw new Error("src/gtm.json: ads_measurement must be true or false");
 const adsMeasurement = gtm.ads_measurement === true;
+if (adsMeasurement && gtmId && !(consentVersion >= 3))
+  throw new Error("src/gtm.json: ads_measurement true needs consent_version 3 or higher (Legal's v2.0 bar asks every visitor again; legal/privacy/cookie-banner.md §3.3)");
 // Where "Privacy policy" links go, per language. Used by the consent bar, the footers and the brief.
 const privacyLabel = { ar: "سياسة الخصوصية", en: "Privacy policy" };
 const privacyHref = (lang) => {
@@ -261,10 +264,15 @@ function gtmHead(lang) {
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
 gtag("consent","default",{ad_storage:"denied",analytics_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});
 gtag("set","ads_data_redaction",true);
-window.SAGH_GTM={id:${JSON.stringify(gtmId)},privacy:${JSON.stringify(privacyHref(lang))},v:${consentVersion},days:${consentDays},ads:${adsMeasurement},on:false,load:function(){
-gtag("consent","update",${adsMeasurement ? '{analytics_storage:"granted",ad_storage:"granted",ad_user_data:"granted",ad_personalization:"denied"}' : '{analytics_storage:"granted"}'});if(this.on)return;this.on=true;
+window.SAGH_GTM={id:${JSON.stringify(gtmId)},privacy:${JSON.stringify(privacyHref(lang))},v:${consentVersion},days:${consentDays},ads:${adsMeasurement},on:false,load:function(${adsMeasurement ? "s" : ""}){
+${adsMeasurement
+    // v2.0: load({analytics, ads}) — Consent Mode per purpose (cookie-banner.md §3 table; ad_personalization never granted), GTM only when something is granted
+    ? 's=s||{analytics:"granted",ads:"granted"};var a=s.analytics==="granted"?"granted":"denied",b=s.ads==="granted"?"granted":"denied";gtag("consent","update",{analytics_storage:a,ad_storage:b,ad_user_data:b,ad_personalization:"denied"});if(a!=="granted"&&b!=="granted")return;if(this.on)return;this.on=true;'
+    : 'gtag("consent","update",{analytics_storage:"granted"});if(this.on)return;this.on=true;'}
 (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',this.id);}};
-try{(function(c,g){if(c&&c.v===g.v&&c.choice==="granted"&&Date.now()-Date.parse(c.at)<g.days*864e5)g.load();})(JSON.parse(localStorage.getItem("sagh_consent")||"null"),SAGH_GTM);}catch(e){}
+${adsMeasurement
+    ? 'try{(function(c,g){if(c&&c.v===g.v&&(c.analytics==="granted"||c.ads==="granted")&&Date.now()-Date.parse(c.at)<g.days*864e5)g.load({analytics:c.analytics,ads:c.ads});})(JSON.parse(localStorage.getItem("sagh_consent")||"null"),SAGH_GTM);}catch(e){}'
+    : 'try{(function(c,g){if(c&&c.v===g.v&&c.choice==="granted"&&Date.now()-Date.parse(c.at)<g.days*864e5)g.load();})(JSON.parse(localStorage.getItem("sagh_consent")||"null"),SAGH_GTM);}catch(e){}'}
 </script>`;
 }
 const withGtm = (html, lang) => {

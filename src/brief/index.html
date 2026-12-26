@@ -745,8 +745,18 @@ function sheetPayload() {
     submitted_at: submittedAt ? submittedAt.toISOString() : "",
     consent: !!A.consent, consent_version: CONSENT_VERSION,
     gclid: gclidValue(),   // "" without ads consent (card SAG-239); [A-Za-z0-9_-], 100 chars at most
+    // the cookie bar's choice, to document the consent for the gclid (cookie-banner.md §0.3): false / "" when the
+    // bar is off or ads_measurement is off
+    ads_consent: barConsent().ads === "granted", bar_consent_version: barConsent().version,
     flags: flagsList().join(" | "), answers: answers, raw: raw
   };
+}
+// The cookie bar's current choice from /consent.js: {analytics, ads, version} or null → a safe empty shape.
+function barConsent() {
+  var c = null;
+  try { if (window.saghConsent) c = window.saghConsent(); } catch (e) { c = null; }
+  var v = c && Number.isInteger(c.version) && c.version > 0 ? c.version : "";
+  return { analytics: c ? String(c.analytics) : "", ads: c ? String(c.ads) : "", version: v };
 }
 // Google click id (card SAG-239): read from /consent.js, which returns "" unless ads_measurement is on and the
 // cookie bar was accepted; the hidden #f-gclid mirrors it so the value is visible in the DOM for testing.
