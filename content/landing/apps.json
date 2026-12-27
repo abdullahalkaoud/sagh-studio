@@ -1,0 +1,46 @@
+{
+  "_help": "Landing page /apps (SAG-239). Texts from marketing/google-ads-plan/landing-copy.md. service = the brief's ?service= value; packages = ids from content/packages.json; projects = title_ar values from content/projects.json (in order).",
+  "service": "app",
+  "packages": ["mvp-quick", "mvp-advanced", "ai-automation"],
+  "projects": ["حفظتها", "برين ميمو", "جيملي", "سلاماتا - رتب أمور عمالتك"],
+  "ar": {
+    "meta_title": "برمجة تطبيق جوال ونموذج أولي (MVP) | صاغ",
+    "meta_description": "نبني تطبيق iOS وAndroid من الفكرة للإطلاق. نموذج أولي بـ 1500 ريال وتسليم 5–7 أيام. اطلب عرضاً مكتوباً.",
+    "h1": "نبني تطبيقك من الفكرة للإطلاق",
+    "sub": "تطبيق جوال iOS وAndroid، وأول نسخة تجرّبها مع أول مستخدميك",
+    "bullets_title": "وش تاخذ",
+    "bullets": [
+      "أول نسخة من فكرتك تقدر تجربها فعلياً",
+      "واجهة واضحة وتسجيل دخول وقاعدة بيانات بسيطة",
+      "نسخة جاهزة تعرضها على أول المستخدمين"
+    ],
+    "packages_title": "الباقات",
+    "faq": [
+      { "q": "كم المدة؟", "a": "حسب الباقة: 5–7 أيام للنموذج الأولي، 7–10 للقابل للتوسع، وللباقة المتكاملة حسب النطاق." },
+      { "q": "متى أعرف السعر النهائي؟", "a": "بعد ما نستلم الموجز. العرض مكتوب وصالح 14 يوم." },
+      { "q": "وش على العميل؟", "a": "الدومين والاستضافة." },
+      { "q": "كم أنتظر الرد؟", "a": "نرد خلال 48 ساعة." }
+    ],
+    "closing": "عندك فكرة تطبيق؟"
+  },
+  "en": {
+    "meta_title": "Mobile app development and MVP prototype | Sagh",
+    "meta_description": "We build iOS and Android apps from idea to launch. A prototype (MVP) for SAR 1,500, delivered in 5–7 days. Ask for a written quote.",
+    "h1": "We build your app from idea to launch",
+    "sub": "An iOS and Android mobile app, and a first version you try with your first users",
+    "bullets_title": "What you get",
+    "bullets": [
+      "A first version of your idea you can actually try",
+      "A clear interface, login and a simple database",
+      "A version ready to show your first users"
+    ],
+    "packages_title": "Packages",
+    "faq": [
+      { "q": "How long does it take?", "a": "It depends on the package: 5–7 days for the prototype, 7–10 for the scalable MVP, and scoped per project for the full package." },
+      { "q": "When do I know the final price?", "a": "After we receive the brief. The quote is written and valid for 14 days." },
+      { "q": "What is on the client?", "a": "The domain and hosting." },
+      { "q": "How long until you reply?", "a": "We reply within 48 hours." }
+    ],
+    "closing": "Have an app idea?"
+  }
+}

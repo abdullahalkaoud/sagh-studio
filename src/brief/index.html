@@ -399,6 +399,10 @@ html[lang="en"] .btn { font-weight: 600; }
 
 <main>
   <form class="sheet" id="form" novalidate autocomplete="on"></form>
+  <!-- Google click id (card SAG-239): filled from window.saghGclid() (/consent.js) at load and again right before
+       submit; "" unless ads_measurement is on in src/gtm.json AND the visitor accepted the cookie bar. Sits outside
+       the form's re-rendered HTML (form="form" ties it in). Goes to the sheet only, never into the WhatsApp text. -->
+  <input type="hidden" name="gclid" id="f-gclid" form="form" value="">
 </main>
 
 <!-- text and click come from /consent.js; stays hidden when GTM is off (src/gtm.json) -->
@@ -740,9 +744,31 @@ function sheetPayload() {
     page_url: (location.origin + location.pathname + location.search).slice(0, 300),   // no #hash
     submitted_at: submittedAt ? submittedAt.toISOString() : "",
     consent: !!A.consent, consent_version: CONSENT_VERSION,
+    gclid: gclidValue(),   // "" without ads consent (card SAG-239); [A-Za-z0-9_-], 100 chars at most
+    // the cookie bar's choice, to document the consent for the gclid (cookie-banner.md §0.3): false / "" when the
+    // bar is off or ads_measurement is off
+    ads_consent: barConsent().ads === "granted", bar_consent_version: barConsent().version,
     flags: flagsList().join(" | "), answers: answers, raw: raw
   };
 }
+// The cookie bar's current choice from /consent.js: {analytics, ads, version} or null → a safe empty shape.
+function barConsent() {
+  var c = null;
+  try { if (window.saghConsent) c = window.saghConsent(); } catch (e) { c = null; }
+  var v = c && Number.isInteger(c.version) && c.version > 0 ? c.version : "";
+  return { analytics: c ? String(c.analytics) : "", ads: c ? String(c.ads) : "", version: v };
+}
+// Google click id (card SAG-239): read from /consent.js, which returns "" unless ads_measurement is on and the
+// cookie bar was accepted; the hidden #f-gclid mirrors it so the value is visible in the DOM for testing.
+var gclidInput = document.getElementById("f-gclid");
+function gclidValue() {
+  var v = "";
+  try { if (window.saghGclid) v = String(window.saghGclid() || ""); } catch (e) { v = ""; }
+  if (!/^[A-Za-z0-9_-]{1,100}$/.test(v)) v = "";
+  if (gclidInput) gclidInput.value = v;
+  return v;
+}
+gclidValue();   // at load
 function sendToSheet() {
   if (!SHEET_ENDPOINT) return;
   var data = JSON.stringify(sheetPayload());
@@ -865,9 +891,10 @@ function go(dir) {
     submittedAt = new Date();
     if (!briefRef) briefRef = makeRef(submittedAt);
     waUrl = buildWaUrl();
-    track("brief_submit");  // event name only: no answers, no ref, no URL (see /consent.js)
+    gclidValue();           // refresh the hidden gclid right before the sheet copy (consent may have changed on this page)
     sendToSheet();          // optional copy to the Google Sheet: async, errors swallowed, never awaited
     openWhatsApp(waUrl);    // the client still sends the WhatsApp message themselves
+    track("brief_submit");  // success path only: validation passed, sheet copy attempted, WhatsApp opened. Event name only: no answers, no ref, no URL (see /consent.js)
   }
   if (dir > 0 && step === 0 && !briefStarted) { briefStarted = true; track("brief_start"); }
   setStep(Math.max(0, Math.min(6, step + dir)));

@@ -1,0 +1,95 @@
+<!doctype html>
+<!--
+  Google Ads landing pages (card SAG-239): /apps, /web, /identity and their /en/ mirrors.
+  One template; build.js fills the double-brace placeholders (an = prefix means raw HTML) from content/landing/<slug>.json
+  plus the shared strings in content/<lang>.json. Texts: marketing/google-ads-plan/landing-copy.md.
+  One goal, one button: «ابدأ مشروعك» → /brief/?service=…  No full navigation: the logo only goes home.
+  Only consent.js is loaded (main.js drives the home page's hero/statement/contact and is not needed here).
+-->
+<html lang="{{lang}}" dir="{{dir}}">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <!--GTM_HEAD-->
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23d1ff33'/%3E%3Ctext x='15.5' y='23.5' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-weight='700' font-size='21' letter-spacing='-0.5' fill='%231a1a17'%3Es%3Ctspan font-size='15' dy='-5'%3E%2A%3C/tspan%3E%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="landing">
+  <header class="nav landing__nav">
+    <div class="nav__inner">
+      <a class="brand" href="{{home_href}}" aria-label="{{home_aria}}" data-cta="landing_logo">
+        <span class="brand__name">sagh*</span>
+      </a>
+      <a class="nav__lang" href="{{alt_href}}" hreflang="{{alt_lang}}" lang="{{alt_lang}}" aria-label="{{switch_aria}}">{{switch_text}}</a>
+    </div>
+  </header>
+
+  <main class="landing__main">
+    <section class="landing__hero container">
+      <h1 class="landing__title">{{h1}}</h1>
+      <p class="landing__sub">{{sub}}</p>
+      <div class="hero__cta landing__cta">
+        <a class="btn" href="{{brief_href}}" data-cta="landing_hero_start">{{cta}}</a>
+        <p class="reply-note">{{reply}}</p>
+      </div>
+      <a class="landing__wa" href="{{wa_href}}" target="_blank" rel="noopener" data-wa="landing" data-cta="landing_whatsapp">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.2A8.5 8.5 0 1 1 20 11.5z" /></svg>
+        {{wa_text}}
+      </a>
+    </section>
+
+    {{=bullets}}
+
+    {{=packages}}
+
+    {{=work}}
+
+    <section class="approach landing__approach" aria-labelledby="landingApproachTitle">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">{{approach_eyebrow}}</p>
+          <h2 id="landingApproachTitle" class="section-title">{{approach_title}}</h2>
+        </div>
+        <ol class="steps">
+          <li class="step"><span class="step__no">01</span><h3>{{step_1_title}}</h3><p>{{step_1_text}}</p></li>
+          <li class="step"><span class="step__no">02</span><h3>{{step_2_title}}</h3><p>{{step_2_text}}</p></li>
+          <li class="step"><span class="step__no">03</span><h3>{{step_3_title}}</h3><p>{{step_3_text}}</p></li>
+        </ol>
+      </div>
+    </section>
+
+    {{=faq}}
+
+    <section class="contact landing__close">
+      <div class="contact__panel">
+        <h2 class="contact__title">{{closing}}</h2>
+        <div class="landing__close-actions">
+          <a class="btn" href="{{brief_href}}" data-cta="landing_close_start">{{cta}}</a>
+        </div>
+        <p class="reply-note reply-note--panel">{{reply}}</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <span>
+          <b>sagh*</b>
+          <small>© {{year}} {{rights}}</small>
+        </span>
+      </div>
+      <nav class="footer__links" aria-label="{{privacy_label}}">
+        <a href="{{privacy_href}}" data-cta="footer_privacy">{{privacy_label}}</a>
+        <!-- text and click come from consent.js; stays hidden when GTM is off (src/gtm.json) -->
+        <button type="button" data-cookie-settings hidden></button>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/consent.js" defer></script>
+</body>
+</html>

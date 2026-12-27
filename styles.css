@@ -1115,3 +1115,53 @@ html[lang="en"] .legal__title { line-height: 1.12; letter-spacing: -0.02em; }
   .btn:hover, .fab:hover { transform: none; }
   .pkg, .pkg:hover { transition: none; transform: none; }
 }
+
+/* landing (SAG-239) ---------------------------------------------------------
+   Google Ads landing pages at /apps, /web, /identity (src/landing/index.html). Reuses the tokens, .btn, .pkg,
+   .project, .steps and .contact__panel; this block only lays them out. Mobile-first, RTL-aware. */
+.landing__nav .nav__inner { justify-content: space-between; }
+.landing__main { padding-top: var(--nav-h); }
+.landing__hero { display: grid; justify-items: center; gap: 14px; padding: clamp(48px, 9vw, 96px) 20px clamp(40px, 6vw, 64px); max-width: 860px; text-align: center; }
+.landing__title { font-size: clamp(36px, 7vw, 72px); font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; }
+.landing__sub { max-width: 40ch; font-size: clamp(17px, 1.7vw, 22px); line-height: 1.6; color: var(--muted); }
+.landing__cta { margin-top: 12px; }
+.landing__cta .btn { min-height: 54px; padding-inline: 30px; font-size: 17px; }
+.landing__wa { display: inline-flex; align-items: center; gap: 8px; margin-top: 2px; font-size: 14.5px; font-weight: 500; color: var(--muted); text-decoration: underline; text-underline-offset: 4px; transition: color 0.2s; }
+.landing__wa:hover { color: var(--text); }
+.landing__wa svg { width: 16px; height: 16px; fill: var(--accent-text); }
+.landing__h2 { font-size: clamp(24px, 3vw, 32px); font-weight: 700; line-height: 1.3; margin-bottom: 20px; text-align: center; }
+.landing__bullets { padding: 8px 0 40px; }
+.landing__list { max-width: 560px; margin-inline: auto; padding: 22px 24px; border: 1px solid var(--line); border-radius: 24px; background: var(--bg-2); }
+.landing__list li { font-size: 16.5px; }
+.landing__packages { padding: 40px 0 48px; }
+.landing__packages .section-head { margin-bottom: 28px; }
+.landing__grid { display: grid; gap: 16px; }
+.landing__quote { max-width: 46ch; margin: 0 auto; padding: 22px 26px; border-radius: 24px; background: var(--bg-2); text-align: center; font-size: 17px; line-height: 1.7; }
+.landing__work { padding: 24px 0 56px; }
+.landing__work .project { height: 100%; }
+.landing__more { margin-top: 28px; text-align: center; }
+.landing__more .project__link { font-size: 16px; }
+.landing__approach { padding: 56px 0; }
+.landing__approach .step { position: relative; padding-top: 40px; }
+.landing__approach .step h3 { margin-top: 0; }
+.landing__faq { padding: 40px 0 56px; }
+.landing__faq-list { max-width: 680px; margin-inline: auto; display: grid; gap: 10px; }
+.landing__q { border: 1px solid var(--line); border-radius: 18px; background: var(--surface); padding: 0 20px; }
+.landing__q summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 0; font-weight: 600; font-size: 16.5px; }
+.landing__q summary::-webkit-details-marker { display: none; }
+.landing__q summary::after { content: "+"; flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--accent-ink); font: 700 18px/1 var(--font-latin); transition: transform 0.3s var(--ease); }
+.landing__q[open] summary::after { transform: rotate(45deg); }
+.landing__q p { margin: 0 0 18px; color: var(--muted); line-height: 1.75; }
+.landing__close { padding: 24px 20px 72px; }
+.landing__close .contact__title { margin-bottom: 20px; }
+.landing__close-actions { display: flex; justify-content: center; }
+.landing__close .btn { min-height: 54px; padding-inline: 30px; font-size: 17px; }
+@media (min-width: 760px) {
+  .landing__grid { gap: 20px; grid-template-columns: repeat(2, 1fr); }
+  .landing__grid[data-count="1"] { grid-template-columns: minmax(0, 480px); justify-content: center; }
+  .landing__grid[data-count="3"] { grid-template-columns: repeat(3, 1fr); }
+}
+@media (min-width: 1100px) {
+  .landing__grid--work[data-count="4"] { grid-template-columns: repeat(4, 1fr); }
+  .landing__grid--work .project__title { font-size: 24px; }
+}
