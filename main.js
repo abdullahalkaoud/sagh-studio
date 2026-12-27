@@ -107,6 +107,7 @@ const smooth = (t) => t * t * (3 - 2 * t);
 /* ---------- Statement: words light up as you scroll ---------- */
 (() => {
   const section = document.querySelector(".statement");
+  if (!section) return;   // the statement section was removed from the home (Abdullah, 2026-12-27)
   const strike = section.querySelector("s");
   const mark = section.querySelector(".statement__mark");
 
