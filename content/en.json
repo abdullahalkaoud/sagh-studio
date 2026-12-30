@@ -9,11 +9,12 @@
       "within a month",
       "in 3 months"
     ],
-    "timing_label": "When to start",
     "title_1": "Got an idea?",
+    "reply": "Send your sentence and we reply within 48 hours",
     "title_2": "Let's shape it together",
     "wa_idea": "Idea: {idea}",
     "wa_greeting": "Hello Sagh team 👋",
+    "type_label": "Project type",
     "sentence_middle": "and to start",
     "placeholder": "tell us your idea in one line",
     "error_empty": "Write your idea in one line before sending",
@@ -24,8 +25,7 @@
       "a mobile app",
       "identity + website"
     ],
-    "type_label": "Project type",
-    "reply": "Send your sentence and we reply within 48 hours"
+    "timing_label": "When to start"
   },
   "nav": {
     "link": "Our Process",
@@ -33,8 +33,8 @@
     "lang": "عربي"
   },
   "meta": {
-    "title": "Sagh — we build Identity, Apps & Websites",
-    "description": "Brand identities, websites, apps and first product versions (MVPs) for startups and founders in Saudi Arabia"
+    "title": "Sagh — we build Apps & Websites with AI",
+    "description": "Websites, Apps and first product versions (MVPs) for startups and founders in Saudi Arabia with AI"
   },
   "splash": {
     "skip": "skip"
@@ -55,14 +55,38 @@
       "text": "We build and hand you a product ready to launch"
     }
   },
+  "packages": {
+    "footnote": "Prices are in Saudi riyals and exclude VAT if applicable. The final quote follows your brief and is valid for 14 days. Domain and hosting are paid by the client.",
+    "sub": "Pick the closest fit. You get a final quote once we have your brief",
+    "care_cta": "Ask about care",
+    "eyebrow": "PACKAGES",
+    "from": "From",
+    "care_period": "per month",
+    "cta": "Request this package",
+    "currency": "SAR",
+    "title": "From identity to your product’s first version",
+    "care_wa": "Hello Sagh team, I would like to ask about the care plan",
+    "booking": "We book project starts by our schedule, and give you the nearest start date with the quote"
+  },
   "statement": {
     "line_1": "A good brand needs no",
     "strike": "introduction",
     "line_2": "By seeing it, you know it"
   },
+  "projects": {
+    "status_soon": "Coming soon",
+    "eyebrow": "SELECTED WORK",
+    "visit": "Visit project",
+    "text": "A few of the identities and websites we've shaped",
+    "prev": "Previous project",
+    "next": "Next project",
+    "title": "Projects we've worked on",
+    "status_closed": "Closed",
+    "case_study": "Read the case study"
+  },
   "hero": {
     "eyebrow": " ",
-    "title_1": "We design and build your idea",
+    "title_1": "We build your idea",
     "title_2": "Shaped with you until it’s real",
     "text": "For startups and founders in Saudi Arabia. You bring the idea, we hand you something ready to launch",
     "scroll_hint": "Scroll to explore",
@@ -92,29 +116,5 @@
       "title": "From idea to reality",
       "text": "Identity, website and apps — by one team"
     }
-  },
-  "projects": {
-    "eyebrow": "SELECTED WORK",
-    "title": "Projects we've worked on",
-    "text": "A few of the identities and websites we've shaped",
-    "visit": "Visit project",
-    "status_soon": "Coming soon",
-    "status_closed": "Closed",
-    "case_study": "Read the case study",
-    "prev": "Previous project",
-    "next": "Next project"
-  },
-  "packages": {
-    "eyebrow": "PACKAGES",
-    "title": "From identity to your product’s first version",
-    "sub": "Pick the closest fit. You get a final quote once we have your brief",
-    "from": "From",
-    "currency": "SAR",
-    "cta": "Request this package",
-    "booking": "We book project starts by our schedule, and give you the nearest start date with the quote",
-    "care_period": "per month",
-    "care_cta": "Ask about care",
-    "care_wa": "Hello Sagh team, I would like to ask about the care plan",
-    "footnote": "Prices are in Saudi riyals and exclude VAT if applicable. The final quote follows your brief and is valid for 14 days. Domain and hosting are paid by the client."
   }
 }
